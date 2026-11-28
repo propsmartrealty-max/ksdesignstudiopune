@@ -365,8 +365,10 @@ let count = 0;
 routes.forEach(route => {
   if (route === '' || route === '/') return;
 
-  const targetDir = path.join(publicDir, route);
-  fs.mkdirSync(targetDir, { recursive: true });
+  const cleanRoute = route.replace(/^\//, '');
+  const cleanHtmlPath = path.join(publicDir, `${cleanRoute}.html`);
+  const parentDir = path.dirname(cleanHtmlPath);
+  fs.mkdirSync(parentDir, { recursive: true });
 
   const details = formatRouteDetails(route);
   const { title, h1, subject, loc, city, type } = details;
@@ -611,7 +613,7 @@ ${JSON.stringify(faqSchema)}
     `<div id="root"></div>\n  <noscript>${preRenderedBody}</noscript>`
   );
 
-  fs.writeFileSync(path.join(targetDir, 'index.html'), newHtml, 'utf8');
+  fs.writeFileSync(cleanHtmlPath, newHtml, 'utf8');
   count++;
 });
 

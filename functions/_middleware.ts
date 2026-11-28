@@ -28,12 +28,12 @@ export const onRequest: PagesFunction = async (context) => {
     return Response.redirect(url.toString(), 301);
   }
 
-  // 5. Bypass Cloudflare Pages 308 Directory Redirect Loop:
-  // For clean directory routes (e.g. /interiors-in/wakad), fetch the static index.html directly from ASSETS
+  // 5. Clean URL Direct Static Fetch:
+  // For clean canonical routes (e.g. /interiors-in/wakad), fetch the static .html directly from ASSETS
   if (!isStaticAssetPath && url.pathname !== '/' && context.env && (context.env as any).ASSETS) {
     try {
-      const indexRequest = new Request(new URL(url.pathname + '/index.html', url.origin), request);
-      const assetResponse = await (context.env as any).ASSETS.fetch(indexRequest);
+      const cleanHtmlRequest = new Request(new URL(url.pathname + '.html', url.origin), request);
+      const assetResponse = await (context.env as any).ASSETS.fetch(cleanHtmlRequest);
       if (assetResponse.status === 200) {
         const modifiedResponse = new Response(assetResponse.body, assetResponse);
         modifiedResponse.headers.set('Content-Type', 'text/html; charset=utf-8');
