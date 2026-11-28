@@ -34,3 +34,7 @@ dist-ssr
 
 # Audit reports
 lighthouse-report*.json
+
+# Google Indexing & Service Accounts
+service-account*.json
+indexing-history.json
