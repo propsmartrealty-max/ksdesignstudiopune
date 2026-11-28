@@ -1,4 +1,4 @@
-import { MagazineArticle } from './magazine_registry';
+import type { MagazineArticle } from './magazine_registry';
 
 export const PILLAR_ARTICLES: MagazineArticle[] = [
   {

@@ -7,10 +7,10 @@ import KnowledgeGraph from '../components/SEO/KnowledgeGraph';
 import BreadcrumbSchema from '../components/SEO/BreadcrumbSchema';
 
 const CostGuideLanding: React.FC = () => {
-  const { locationName, locationSlug, propertyType } = useParams<{ locationName?: string, locationSlug?: string, propertyType?: string }>();
+  const { location, locationName, locationSlug, propertyType } = useParams<{ location?: string, locationName?: string, locationSlug?: string, propertyType?: string }>();
   
   // Format variables for display
-  const rawLocation = locationSlug || locationName || 'Pune';
+  const rawLocation = location || locationSlug || locationName || 'Pune';
   const formattedLocation = rawLocation.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   const formattedProperty = propertyType ? propertyType.split('-').map(word => word.toUpperCase()).join(' ') : 'Interior Design';
 

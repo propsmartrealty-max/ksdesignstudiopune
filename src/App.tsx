@@ -113,9 +113,12 @@ const AppContent: React.FC = () => {
               <Route path="/vault" element={<ProjectVault />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/design-ideas" element={<DesignIdeas />} />
+              <Route path="/design-ideas/:category" element={<DesignIdeas />} />
               <Route path="/interiors-in/:location" element={<LocationLanding />} />
               <Route path="/luxury-design/:location" element={<LocationLanding />} />
+              <Route path="/cities" element={<LocationLanding />} />
               <Route path="/cities/:cityName" element={<LocationLanding />} />
+              <Route path="/location" element={<LocationLanding />} />
               <Route path="/interiors-at/:projectName" element={<ProjectLanding />} />
               <Route path="/builder/:builderName" element={<BuilderLanding />} />
               <Route path="/builder/:builderName/:projectName" element={<ProjectLanding />} />
@@ -126,13 +129,18 @@ const AppContent: React.FC = () => {
               <Route path="/tectonic-series" element={<TectonicSeries />} />
               <Route path="/modular" element={<Services />} />
               <Route path="/turnkey" element={<Services />} />
+              <Route path="/luxury" element={<Services />} />
+              <Route path="/commercial" element={<Services />} />
               <Route path="/ateliers" element={<Services />} />
               <Route path="/renovations" element={<Services />} />
               <Route path="/partners" element={<About />} />
+              <Route path="/careers" element={<About />} />
+              <Route path="/refer" element={<Contact />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/magazine" element={<MagazineLanding />} />
               <Route path="/magazine/:slug" element={<MagazineArticle />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/policies" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

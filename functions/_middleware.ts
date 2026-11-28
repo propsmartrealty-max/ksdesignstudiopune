@@ -8,52 +8,68 @@ export const onRequest: PagesFunction = async (context) => {
     return Response.redirect(url.toString(), 301);
   }
 
-  // 2. Canonical Domain & URL Normalization
+  // 2. Canonical Domain Normalization (www -> non-www)
   if (url.hostname === 'www.ksdesignstudio.in') {
     url.hostname = 'ksdesignstudio.in';
     return Response.redirect(url.toString(), 301);
   }
 
-
-  // 4. Lowercase URL Normalization (for HTML/page routes only, never static assets)
+  // 3. Lowercase URL Normalization (for page routes only, never static assets)
   const isStaticAssetPath = /\.(js|css|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot|otf|json|xml|txt|pdf|mp4|webm)$/i.test(url.pathname) || url.pathname.startsWith('/assets/');
   if (!isStaticAssetPath && /[A-Z]/.test(url.pathname)) {
     url.pathname = url.pathname.toLowerCase();
     return Response.redirect(url.toString(), 301);
   }
 
+  // 4. Trailing Slash Canonicalization: Enforce clean URLs (without trailing slash)
+  // If request has trailing slash (and is not root), redirect 301 to clean URL
+  if (!isStaticAssetPath && url.pathname.length > 1 && url.pathname.endsWith('/')) {
+    url.pathname = url.pathname.slice(0, -1);
+    return Response.redirect(url.toString(), 301);
+  }
+
+  // 5. Bypass Cloudflare Pages 308 Directory Redirect Loop:
+  // For clean directory routes (e.g. /interiors-in/wakad), fetch the static index.html directly from ASSETS
+  if (!isStaticAssetPath && url.pathname !== '/' && context.env && (context.env as any).ASSETS) {
+    try {
+      const indexRequest = new Request(new URL(url.pathname + '/index.html', url.origin), request);
+      const assetResponse = await (context.env as any).ASSETS.fetch(indexRequest);
+      if (assetResponse.status === 200) {
+        const modifiedResponse = new Response(assetResponse.body, assetResponse);
+        modifiedResponse.headers.set('Content-Type', 'text/html; charset=utf-8');
+        modifiedResponse.headers.set('X-XSS-Protection', '1; mode=block');
+        modifiedResponse.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+        modifiedResponse.headers.set('X-Content-Type-Options', 'nosniff');
+        modifiedResponse.headers.set('X-Frame-Options', 'SAMEORIGIN');
+        modifiedResponse.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        return modifiedResponse;
+      }
+    } catch (e) {
+      // Fall through to standard pipeline
+    }
+  }
+
   const response = await next();
 
-  // 5. Intelligent 404 Recovery for Legacy & Misspelled URLs
-  if (response.status === 404) {
-    const isStaticAsset = /\.(js|css|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot|otf|json|xml|txt|pdf|mp4|webm)$/i.test(url.pathname);
-    if (!isStaticAsset) {
-      const lower = url.pathname.toLowerCase();
-      let redirectTarget = 'https://ksdesignstudio.in/';
-
-      if (lower.includes('service') || lower.includes('kitchen') || lower.includes('wardrobe') || lower.includes('interior')) {
-        redirectTarget = 'https://ksdesignstudio.in/services';
-      } else if (lower.includes('portfolio') || lower.includes('project') || lower.includes('work') || lower.includes('gallery')) {
-        redirectTarget = 'https://ksdesignstudio.in/portfolio';
-      } else if (lower.includes('blog') || lower.includes('post') || lower.includes('news') || lower.includes('article') || lower.includes('knowledge') || lower.includes('magazine')) {
-        redirectTarget = 'https://ksdesignstudio.in/knowledge';
-      } else if (lower.includes('cost') || lower.includes('price') || lower.includes('pricing') || lower.includes('estimate') || lower.includes('calculator')) {
-        redirectTarget = 'https://ksdesignstudio.in/pricing';
-      } else if (lower.includes('contact') || lower.includes('enquiry') || lower.includes('quote') || lower.includes('reach')) {
-        redirectTarget = 'https://ksdesignstudio.in/contact';
-      } else if (lower.includes('about') || lower.includes('team') || lower.includes('founder') || lower.includes('architect') || lower.includes('story')) {
-        redirectTarget = 'https://ksdesignstudio.in/about';
-      } else if (lower.includes('design') || lower.includes('idea')) {
-        redirectTarget = 'https://ksdesignstudio.in/design-ideas';
+  // 6. SPA Routing Fallback for Client-Side Routes:
+  // If asset server returns 404 on an HTML route, serve index.html with 200 so React Router handles it
+  if (response.status === 404 && !isStaticAssetPath && context.env && (context.env as any).ASSETS) {
+    try {
+      const spaRequest = new Request(new URL('/index.html', url.origin), request);
+      const spaResponse = await (context.env as any).ASSETS.fetch(spaRequest);
+      if (spaResponse.status === 200) {
+        const modifiedResponse = new Response(spaResponse.body, spaResponse);
+        modifiedResponse.headers.set('Content-Type', 'text/html; charset=utf-8');
+        return modifiedResponse;
       }
-
-      return Response.redirect(redirectTarget, 301);
+    } catch (e) {
+      // Fall through
     }
   }
 
   const modifiedResponse = new Response(response.body, response);
 
-  // 6. Advanced Serverless Security Posture
+  // 7. Advanced Serverless Security Posture
   modifiedResponse.headers.set('X-XSS-Protection', '1; mode=block');
   modifiedResponse.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   modifiedResponse.headers.set('X-Content-Type-Options', 'nosniff');
@@ -65,7 +81,7 @@ export const onRequest: PagesFunction = async (context) => {
     modifiedResponse.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
   }
 
-  // 7. Cloudflare HTMLRewriter: Peak Detailing Edge Personalization & Wealth Indexing
+  // 8. Cloudflare HTMLRewriter: Peak Detailing Edge Personalization & Wealth Indexing
   const contentType = response.headers.get("content-type");
   if (contentType && contentType.includes("text/html")) {
     const city = (request.cf?.city || "Pune") as string;

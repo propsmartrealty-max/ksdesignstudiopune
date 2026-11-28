@@ -71,21 +71,21 @@ const Footer: React.FC = () => {
             <div>
               <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-brass mb-10">Offerings</h4>
               <ul className="space-y-4 text-[11px] text-charcoal/60 uppercase tracking-widest font-bold">
-                <li><Link to="/modular" className="hover:text-brass transition-colors">Modular Kitchens</Link></li>
+                <li><Link to="/services/modular-kitchen-designers" className="hover:text-brass transition-colors">Modular Kitchens</Link></li>
                 <li><Link to="/portfolio" className="hover:text-brass transition-colors">Our Projects</Link></li>
-                <li><Link to="/luxury" className="hover:text-brass transition-colors">Luxury Interiors</Link></li>
-                <li><Link to="/renovations" className="hover:text-brass transition-colors">Home Renovations</Link></li>
-                <li><Link to="/commercial" className="hover:text-brass transition-colors">Commercial</Link></li>
+                <li><Link to="/services/luxury-interior-designers" className="hover:text-brass transition-colors">Luxury Interiors</Link></li>
+                <li><Link to="/services/home-renovation" className="hover:text-brass transition-colors">Home Renovations</Link></li>
+                <li><Link to="/services/commercial-interior-designers" className="hover:text-brass transition-colors">Commercial</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-brass mb-10">Design Ideas</h4>
               <ul className="space-y-4 text-[11px] text-charcoal/60 uppercase tracking-widest font-bold">
-                <li><Link to="/design-ideas/kitchen" className="hover:text-brass transition-colors">Kitchen</Link></li>
-                <li><Link to="/design-ideas/living" className="hover:text-brass transition-colors">Living Room</Link></li>
-                <li><Link to="/design-ideas/bedroom" className="hover:text-brass transition-colors">Bedroom</Link></li>
-                <li><Link to="/design-ideas/wardrobe" className="hover:text-brass transition-colors">Wardrobe</Link></li>
+                <li><Link to="/design-ideas" className="hover:text-brass transition-colors">Kitchen</Link></li>
+                <li><Link to="/design-ideas" className="hover:text-brass transition-colors">Living Room</Link></li>
+                <li><Link to="/design-ideas" className="hover:text-brass transition-colors">Bedroom</Link></li>
+                <li><Link to="/design-ideas" className="hover:text-brass transition-colors">Wardrobe</Link></li>
                 <li><Link to="/magazine" className="hover:text-brass transition-colors">Magazine</Link></li>
               </ul>
             </div>
@@ -95,9 +95,9 @@ const Footer: React.FC = () => {
               <ul className="space-y-4 text-[11px] text-charcoal/60 uppercase tracking-widest font-bold">
                 <li><Link to="/partners" className="hover:text-brass transition-colors">Own a Franchise</Link></li>
                 <li><Link to="/partners" className="hover:text-brass transition-colors">Partner Designer</Link></li>
-                <li><Link to="/refer" className="hover:text-brass transition-colors">Refer a Friend</Link></li>
-                <li><Link to="/careers" className="hover:text-brass transition-colors">Careers</Link></li>
-                <li><Link to="/policies" className="hover:text-brass transition-colors">Policies</Link></li>
+                <li><Link to="/contact" className="hover:text-brass transition-colors">Refer a Friend</Link></li>
+                <li><Link to="/about" className="hover:text-brass transition-colors">Careers</Link></li>
+                <li><Link to="/privacy-policy" className="hover:text-brass transition-colors">Policies</Link></li>
               </ul>
             </div>
 
@@ -107,7 +107,7 @@ const Footer: React.FC = () => {
                 <li><Link to="/pricing" className="hover:text-brass transition-colors">Kitchen Estimate</Link></li>
                 <li><Link to="/pricing" className="hover:text-brass transition-colors">Full Home Estimate</Link></li>
                 <li><Link to="/pricing" className="hover:text-brass transition-colors">Wardrobe Estimate</Link></li>
-                <li><Link to="/location" className="hover:text-brass transition-colors">Store Locator</Link></li>
+                <li><Link to="/interiors-in/wakad" className="hover:text-brass transition-colors">Store Locator</Link></li>
               </ul>
             </div>
           </div>

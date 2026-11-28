@@ -31,7 +31,14 @@ const SEOClusterLinks: React.FC<SEOClusterLinksProps> = ({ currentLocation, curr
   
   const nearbyLocations = shuffle([...regionalLocations]).filter(l => l !== currentLocation).slice(0, 6);
   const relatedBuilders = shuffle([...ALL_BUILDERS]).filter(b => b !== currentBuilder).slice(0, 4);
-  const coreServices = shuffle(['Modular Kitchen', 'Turnkey Interiors', 'Wardrobe Design', '2 BHK Interiors', '3 BHK Interiors']).filter(s => s !== currentService).slice(0, 4);
+  const coreServices = shuffle([
+    'Modular Kitchen Designers',
+    'Turnkey Interiors',
+    'Luxury Interior Designers',
+    '2 BHK Interior Designers',
+    '3 BHK Interior Designers',
+    'Villa Interior Designers'
+  ]).filter(s => s !== currentService).slice(0, 4);
 
   return (
     <div className="pt-16 pb-8 border-t border-zinc-100 mt-20" role="navigation" aria-label="Related SEO Clusters">
