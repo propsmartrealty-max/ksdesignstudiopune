@@ -8,8 +8,8 @@ const SEOMeta: React.FC = () => {
   useEffect(() => {
     // Determine the base path and convert it into a readable title
     const path = location.pathname;
-    let title = "KS Design Studio | Top Luxury Interior Designers in Pune & Mumbai";
-    let description = "KS Design Studio: #1 ranked luxury turnkey interior designers in Pune & Mumbai (Wakad Studio). Bespoke 2 BHK, 3 BHK, and Villa architecture with 45-day handover.";
+    let title = "KS Design Studio | Luxury Interior Designers Pune & Mumbai";
+    let description = "KS Design Studio: Premier luxury turnkey interior designers in Pune & Mumbai (Wakad Studio). Bespoke 2 BHK, 3 BHK, and Villa architecture with 45-day handover.";
     let image = "https://ksdesignstudio.in/assets/webp/hero_foyer-Dmv-Yoj7.webp";
 
     const isMumbaiLocation = (locStr: string) => {
@@ -21,21 +21,23 @@ const SEOMeta: React.FC = () => {
       description = "Authoritative interior design monographs, cost benchmarks, material breakdowns, and case studies for Pune and Mumbai luxury homes.";
     } else if (path.startsWith('/services/')) {
       const serviceStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-      title = `Best ${serviceStr} in Pune & Mumbai | KS Design Studio`;
+      title = `${serviceStr} in Pune & Mumbai | KS Design Studio`;
       description = `Premier ${serviceStr} services across Pune and Mumbai. German CNC manufacturing, turnkey execution, 10-year warranty, and 45-day handover.`;
     } else if (path.startsWith('/interiors-in/')) {
       const locStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
       const city = isMumbaiLocation(locStr) ? 'Mumbai' : 'Pune';
-      title = `Top #1 Interior Designers in ${locStr}, ${city} | KS Design Studio`;
+      const candidateTitle = `Luxury Interior Designers in ${locStr}, ${city} | KS Design Studio`;
+      title = candidateTitle.length <= 60 ? candidateTitle : `Luxury Interior Designers in ${locStr} | KS Design Studio`;
       description = `Award-winning turnkey interior design in ${locStr}, ${city}. Specializing in luxury 2 BHK, 3 BHK, and Villa interiors with 45-day guaranteed handover.`;
     } else if (path.startsWith('/cost-guide/')) {
       const locStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
       const city = isMumbaiLocation(locStr) ? 'Mumbai' : 'Pune';
-      title = `2026 Interior Design Cost in ${locStr}, ${city} | Pricing Calculator`;
+      const candidateTitle = `Interior Design Cost in ${locStr}, ${city} | KS Design Studio`;
+      title = candidateTitle.length <= 60 ? candidateTitle : `Interior Design Cost in ${locStr} | KS Design Studio`;
       description = `Complete 2026 interior design cost guide for 2 BHK, 3 BHK, and luxury villas in ${locStr}, ${city}. Transparent pricing from ₹4.50 Lakhs.`;
     } else if (path.startsWith('/builder/')) {
       const builderStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-      title = `Interior Designers for ${builderStr} Projects in Pune & Mumbai | KS Design Studio`;
+      title = `Interior Design for ${builderStr} | KS Design Studio`;
       description = `Turnkey luxury interior design packages tailored for ${builderStr} residential developments across Pune and Mumbai.`;
     }
 

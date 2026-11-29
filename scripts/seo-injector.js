@@ -56,12 +56,22 @@ const POPULAR_SERVICES = [
   { name: 'Villa Interior Designers', slug: 'villa-interior-designers' }
 ];
 
+// Helper to calibrate titles strictly under 60 characters for pristine SERP display
+function buildSerpTitle(text, brand = 'KS Design Studio') {
+  const candidate = `${text} | ${brand}`;
+  if (candidate.length <= 60) return candidate;
+  const maxLen = 60 - 3 - brand.length;
+  let trimmed = text.slice(0, maxLen).replace(/\s+\S*$/, '');
+  trimmed = trimmed.replace(/\s*(&|,|-|and|in)\s*$/i, '').trim();
+  return `${trimmed} | ${brand}`;
+}
+
 function formatRouteDetails(route) {
   const parts = route.split('/').filter(Boolean);
   if (parts.length === 0) {
     return {
-      title: 'KS Design Studio | Top Luxury Interior Designers in Pune & Mumbai',
-      h1: 'Top Luxury Interior Designers in Pune & Mumbai',
+      title: 'KS Design Studio | Luxury Interior Designers Pune & Mumbai',
+      h1: 'KS Design Studio — Luxury Interior Designers in Pune & Mumbai',
       subject: 'Interior Design',
       loc: 'Pune',
       city: 'Pune',
@@ -73,9 +83,11 @@ function formatRouteDetails(route) {
   if (parts[0] === 'interiors-in' && parts[1]) {
     const loc = capitalize(parts[1]);
     const city = getCityForLocation(loc);
+    const candidate = `Luxury Interior Designers in ${loc}, ${city} | KS Design Studio`;
+    const title = candidate.length <= 60 ? candidate : buildSerpTitle(`Luxury Interior Designers in ${loc}`);
     return {
-      title: `Top #1 Luxury Interior Designers in ${loc}, ${city} | KS Design Studio`,
-      h1: `Top Luxury Interior Designers in ${loc}, ${city}`,
+      title,
+      h1: `Luxury Interior Designers in ${loc}, ${city}`,
       subject: 'Interior Design',
       loc,
       city,
@@ -87,8 +99,10 @@ function formatRouteDetails(route) {
   if (parts[0] === 'cost-guide' && parts[1]) {
     const loc = capitalize(parts[1]);
     const city = getCityForLocation(loc);
+    const candidate = `Interior Design Cost in ${loc}, ${city} | KS Design Studio`;
+    const title = candidate.length <= 60 ? candidate : buildSerpTitle(`Interior Design Cost in ${loc}`);
     return {
-      title: `2026 Interior Design Cost in ${loc}, ${city} | 2 & 3 BHK Pricing Guide`,
+      title,
       h1: `2026 Interior Design Cost Guide in ${loc}, ${city}`,
       subject: 'Interior Design Cost',
       loc,
@@ -100,8 +114,11 @@ function formatRouteDetails(route) {
   // 3. Service (/services/:serviceName)
   if (parts[0] === 'services' && parts[1]) {
     const srv = capitalize(parts[1]);
+    const candidate1 = `${srv} in Pune & Mumbai | KS Design Studio`;
+    const candidate2 = `${srv}, Pune & Mumbai | KS Design Studio`;
+    const title = candidate1.length <= 60 ? candidate1 : (candidate2.length <= 60 ? candidate2 : buildSerpTitle(`${srv} in Pune`));
     return {
-      title: `Best ${srv} in Pune & Mumbai | #1 Ranked Architecture Firm | KS Design Studio`,
+      title,
       h1: `Best ${srv} in Pune & Mumbai`,
       subject: srv,
       loc: 'Pune',
@@ -115,8 +132,10 @@ function formatRouteDetails(route) {
     const loc = capitalize(parts[1]);
     const city = getCityForLocation(loc);
     const srv = capitalize(parts[2]);
+    const candidate = `${srv} in ${loc}, ${city} | KS Design Studio`;
+    const title = candidate.length <= 60 ? candidate : buildSerpTitle(`${srv} in ${loc}`);
     return {
-      title: `${srv} in ${loc}, ${city} | Top Rated Turnkey Experts | KS Design Studio`,
+      title,
       h1: `${srv} in ${loc}, ${city}`,
       subject: srv,
       loc,
@@ -128,8 +147,10 @@ function formatRouteDetails(route) {
   // 5. Builder (/builder/:builderName)
   if (parts[0] === 'builder' && parts[1] && !parts[2]) {
     const builder = capitalize(parts[1]);
+    const candidate = `Interior Design for ${builder} | KS Design Studio`;
+    const title = candidate.length <= 60 ? candidate : buildSerpTitle(`Interiors for ${builder}`);
     return {
-      title: `Interior Designers for ${builder} Projects in Pune & Mumbai | KS Design Studio`,
+      title,
       h1: `Interior Designers for ${builder} Projects`,
       subject: `${builder} Interiors`,
       loc: 'Pune',
@@ -141,9 +162,10 @@ function formatRouteDetails(route) {
   // 6. Builder + Project (/builder/:builderName/:projectName) or (/interiors-at/:projectName)
   if ((parts[0] === 'builder' && parts[1] && parts[2]) || (parts[0] === 'interiors-at' && parts[1])) {
     const proj = capitalize(parts[2] || parts[1]);
-    const builder = parts[0] === 'builder' ? capitalize(parts[1]) : 'Premier Developers';
+    const candidate = `Interior Design for ${proj} | KS Design Studio`;
+    const title = candidate.length <= 60 ? candidate : buildSerpTitle(`Interiors for ${proj}`);
     return {
-      title: `Bespoke Interior Design for ${proj} | KS Design Studio`,
+      title,
       h1: `Bespoke Interior Design for ${proj}`,
       subject: `${proj} Interiors`,
       loc: 'Pune',
@@ -155,8 +177,10 @@ function formatRouteDetails(route) {
   // 7. Magazine (/magazine/:slug)
   if (parts[0] === 'magazine' && parts[1]) {
     const article = capitalize(parts[1]);
+    const candidate = `${article} | KS Design Studio`;
+    const title = candidate.length <= 60 ? candidate : buildSerpTitle(article);
     return {
-      title: `${article} | KS Design Studio Architectural Journal`,
+      title,
       h1: article,
       subject: 'Architectural Journal',
       loc: 'Pune',
@@ -167,8 +191,8 @@ function formatRouteDetails(route) {
 
   const generic = capitalize(parts.join(' '));
   return {
-    title: `${generic} | KS Design Studio Pune & Mumbai`,
-    h1: `${generic}`,
+    title: buildSerpTitle(generic),
+    h1: generic,
     subject: 'Interior Design',
     loc: 'Pune',
     city: 'Pune',
