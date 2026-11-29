@@ -13,7 +13,7 @@ const KnowledgeHub: React.FC = () => {
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1920" 
-            alt="Interior Library" 
+            alt="KS Design Studio Architectural Library and Interior Design Insights" 
             className="w-full h-full object-cover opacity-10 scale-105 animate-slow-zoom"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white" />
@@ -165,7 +165,7 @@ const KnowledgeHub: React.FC = () => {
                  <div key={i} className="min-w-[300px] aspect-square rounded-xl overflow-hidden glass-dark">
                      <img 
                         src={`https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop&v=${i}`} 
-                        alt="Portfolio" 
+                        alt={`Luxury Residential Interior Architecture Project ${i} | KS Design Studio Pune & Mumbai`} 
                         className="w-full h-full object-cover hover:scale-110 transition-transform duration-700 cursor-pointer"
                     />
                  </div>

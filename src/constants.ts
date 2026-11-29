@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
     category: 'Residential',
     location: 'Gahunje, Pune',
     imageUrl: ksTectonicKitchen,
-    alt: 'KS Design Studio Pune | Ultra-Luxury 3BHK Kitchen Design with Shaker Cabinetry & Brass Accents',
+    alt: 'KS Design Studio | Ultra-Luxury 3 BHK Modular Kitchen Architecture in Pune & Mumbai with Shaker Joinery',
     description: 'Ultra-luxury 3BHK design focusing on bespoke shaker joinery and Italian minimalism.',
     area: '2,200 sq.ft.',
     year: '2023',
@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     category: 'Bungalow',
     location: 'Gahunje, Pune',
     imageUrl: ksMonographBedroom,
-    alt: 'KS Design Studio Pune | Moody Master Bedroom Symphony with Arched Windows & Fluted Velvets',
+    alt: 'KS Design Studio | Moody Master Bedroom Suite Interior Architecture with Fluted Finishes in Pune & Mumbai',
     description: 'A grand 4BHK bungalow narrative with atmospheric master suites and resort-style living.',
     area: '4,500 sq.ft.',
     year: '2024',
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     category: 'Residential',
     location: 'Balewadi, Pune',
     imageUrl: ksBalmoralBalcony,
-    alt: 'KS Design Studio Pune | High-Fidelity Contemporary Interiors for The Balmoral Riverside - Luxury Balcony Inquiry',
+    alt: 'KS Design Studio | Contemporary Luxury Balcony Lounge Architecture at The Balmoral Riverside Balewadi',
     description: 'High-fidelity contemporary interiors for the elite Kasturi ecosystem.',
     area: '3,100 sq.ft.',
     year: '2023',
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     category: 'Residential',
     location: 'Baner, Pune',
     imageUrl: ksJadeLiving,
-    alt: 'KS Design Studio Pune | Nature-Integrated 3BHK Living Room at Kalpataru Jade Residences',
+    alt: 'KS Design Studio | Nature-Integrated 3 BHK Living Room Interior Architecture at Kalpataru Jade Baner',
     description: 'Bespoke 3BHK design integrating nature-inspired textures and modern ergonomics.',
     area: '1,850 sq.ft.',
     year: '2024',
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     category: 'Residential',
     location: 'Hinjewadi, Pune',
     imageUrl: ksSensoriumTech,
-    alt: 'KS Design Studio Pune | Smart Luxury Interior Scapes at Shapoorji Sensorium Hinjewadi',
+    alt: 'KS Design Studio | Smart Tech Luxury Residential Interior Architecture at Shapoorji Sensorium Hinjewadi',
     description: 'Tech-enabled contemporary living for the modern professional.',
     area: '1,250 sq.ft.',
     year: '2023',
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     category: 'Bungalow',
     location: 'Bavdhan, Pune',
     imageUrl: ksKekaravBungalow,
-    alt: 'KS Design Studio Pune | Biophilic Bungalow Architecture & Premium Interiors in Bavdhan',
+    alt: 'KS Design Studio | Biophilic Private Bungalow Architecture & Luxury Turnkey Interiors in Bavdhan Pune',
     description: 'Organic luxury meets architectural rigor in a forest-facing site.',
     area: '5,200 sq.ft.',
     year: '2024',
@@ -113,7 +113,7 @@ export const PROJECTS: Project[] = [
     category: 'Commercial',
     location: 'Baner, Pune',
     imageUrl: ksCorporateOffice,
-    alt: 'KS Design Studio Pune | Minimalist Luxury Corporate Office Sanctuary with Glass Architecture',
+    alt: 'KS Design Studio | Minimalist Luxury Corporate Office & Commercial Architecture at ANP Landmarks Baner',
     description: 'A high-performance luxury corporate office with design excellence.',
     area: '8,500 sq.ft.',
     year: '2023',
@@ -152,7 +152,7 @@ export const SERVICES: Service[] = [
     description: 'Precision-engineered cabinetry and smart modular systems tailored for premium residential kitchens and wardrobes.',
     icon: 'Hammer',
     imageUrl: ksTectonicKitchen,
-    alt: 'KS Design Studio Pune | 2BHK & 3BHK Modular Kitchen & Joinery Mastery',
+    alt: 'KS Design Studio | 2 BHK & 3 BHK Modular Kitchen & Factory Joinery Mastery in Pune & Mumbai',
     details: ['Premium Storage Systems', 'Smart Hardware Integration', 'Automated Solutions'],
     path: '/modular'
   },
@@ -162,7 +162,7 @@ export const SERVICES: Service[] = [
     description: 'A comprehensive start-to-finish interior design journey for luxury residential flats and apartments.',
     icon: 'Home',
     imageUrl: ksJadeLiving,
-    alt: 'KS Design Studio Pune | Full Home Residential Designs & Interiors',
+    alt: 'KS Design Studio | Full Home Turnkey Residential Architecture & Luxury Interiors in Pune & Mumbai',
     details: ['Complete Makeovers', 'Curated Art & Lighting', 'Professional Execution'],
     path: '/turnkey'
   },
@@ -172,7 +172,7 @@ export const SERVICES: Service[] = [
     description: 'Bespoke end-to-end interior planning for grand bungalows, villas, and independent properties.',
     icon: 'Palace',
     imageUrl: ksKekaravBungalow,
-    alt: 'KS Design Studio Pune | Premium Bungalow & Villa Interior Design',
+    alt: 'KS Design Studio | Bespoke Luxury Bungalow & Villa Interior Architectural Design in Pune & Mumbai',
     details: ['Nature Integration', 'Double-Height Living Rooms', 'Private Amenity Layouts'],
     path: '/ateliers'
   },
@@ -182,7 +182,7 @@ export const SERVICES: Service[] = [
     description: 'Strategic reconstruction and visual upgrade of existing spaces, focusing on modern aesthetics and better flow.',
     icon: 'Construction',
     imageUrl: ksBalmoralBalcony,
-    alt: 'KS Design Studio Pune | Home Renovations & Upgrades',
+    alt: 'KS Design Studio | Luxury Home Renovations & Architectural Facelift in Pune & Mumbai',
     details: ['Facade Upgrades', 'Interior Restyling', 'Material Quality Checks'],
     path: '/renovations'
   }
@@ -214,7 +214,7 @@ export const BLOGS: Blog[] = [
     category: 'Market Trends',
     author: 'KS Design Studio',
     imageUrl: blogPuneLuxury,
-    alt: 'KS Design Studio Pune | Premium Interior Design Market Trends in Baner & Balewadi'
+    alt: 'KS Design Studio | Premium Residential Interior Design Market Trends in Baner, Balewadi & Pune'
   },
   {
     id: 'mumbai-minimalism',
@@ -224,7 +224,7 @@ export const BLOGS: Blog[] = [
     category: 'Regional Design',
     author: 'KS Design Studio',
     imageUrl: blogMumbaiMinimalism,
-    alt: 'KS Design Studio Pune | Contemporary Minimalism in Mumbai High-Rises'
+    alt: 'KS Design Studio | Contemporary Architectural Minimalism in South Mumbai Luxury High-Rises'
   },
   {
     id: 'wakad-design-evolution',
@@ -234,7 +234,7 @@ export const BLOGS: Blog[] = [
     category: 'Market Intelligence',
     author: 'KS Design Studio',
     imageUrl: blogWakadTech,
-    alt: 'KS Design Studio Pune | Tech-Luxe Design Evolution in Wakad IT Hub'
+    alt: 'KS Design Studio | Tech-Luxe Spatial Design Evolution in Wakad & Hinjewadi IT Corridors'
   },
   {
     id: 'bandra-bohemian',
@@ -244,7 +244,7 @@ export const BLOGS: Blog[] = [
     category: 'Regional Design',
     author: 'KS Design Studio',
     imageUrl: blogBandraBohemian,
-    alt: 'KS Design Studio Pune | Bandra Bohemian Interior Mastery'
+    alt: 'KS Design Studio | Bandra Bohemian Interior Architecture: Fusing Heritage with Modern Luxury'
   },
   {
     id: 'ravet-punawale-trends',
@@ -254,7 +254,7 @@ export const BLOGS: Blog[] = [
     category: 'PCMC Trends',
     author: 'KS Design Studio',
     imageUrl: blogRavetTrends,
-    alt: 'KS Design Studio Pune | Luxury Trends in Ravet & Punawale PCMC'
+    alt: 'KS Design Studio | Luxury Real Estate & Interior Design Horizons in Ravet & Punawale PCMC'
   },
   {
     id: 'lighting-architecture-2024',
@@ -264,7 +264,7 @@ export const BLOGS: Blog[] = [
     category: 'Technical Guide',
     author: 'KS Design Studio',
     imageUrl: portfolioKitchen,
-    alt: 'KS Design Studio Pune | Professional Lighting Design & LUX Control'
+    alt: 'KS Design Studio | Architectural Lighting Design, Lux Calibration & Spatial Atmosphere Control'
   }
 ];
 

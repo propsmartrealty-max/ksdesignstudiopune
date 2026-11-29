@@ -106,7 +106,7 @@ const StyleQuiz: React.FC = () => {
             className="group relative text-left overflow-hidden border border-stone-50 hover:border-brass transition-all duration-500"
           >
             <div className="aspect-[4/5] overflow-hidden grayscale contrast-125 brightness-90 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-1000">
-              <img src={opt.img} alt={opt.label} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-[2s]" />
+              <img src={opt.img} alt={`${opt.label} Luxury Interior Design Aesthetic Style | KS Design Studio`} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-[2s]" />
             </div>
             <div className="p-6 bg-white flex justify-between items-center border-t border-stone-50 group-hover:border-brass/20 transition-all">
               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-stone-400 group-hover:text-charcoal">{opt.label}</span>

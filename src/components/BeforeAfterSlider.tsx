@@ -26,7 +26,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ beforeImage, afte
       onTouchMove={handleMove}
     >
       {/* After Image: The Finished Vision */}
-      <img src={afterImage} alt="After" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" />
+      <img src={afterImage} alt="Completed Luxury Turnkey Interior Architecture After Execution | KS Design Studio" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" />
       
       {/* Before Image (Clipped): The Raw Canvas */}
       <div 
@@ -35,7 +35,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ beforeImage, afte
       >
         <img 
           src={beforeImage} 
-          alt="Before" 
+          alt="Bare-Shell Raw Site Before Interior Architecture & Execution | KS Design Studio" 
           className="absolute inset-0 w-full h-full object-cover grayscale brightness-110 contrast-125 transition-transform duration-1000 group-hover:scale-[1.02]" 
         />
         

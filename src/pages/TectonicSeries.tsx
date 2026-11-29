@@ -37,7 +37,7 @@ const TectonicSeries: React.FC = () => {
                 <div className={`lg:col-span-7 aspect-[16/10] bg-zinc-900 rounded-[4rem] overflow-hidden relative group cursor-crosshair ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                    <img 
                      src={module.imageUrl} 
-                     alt={module.title} 
+                     alt={`${module.title} — Tectonic Precision Architecture & Modular Joinery | KS Design Studio`} 
                      className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000"
                    />
                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />

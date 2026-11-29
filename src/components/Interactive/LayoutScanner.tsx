@@ -54,7 +54,7 @@ const LayoutScanner: React.FC = () => {
                             <div className="w-full h-full relative group/img">
                                 <img 
                                     src={selectedImage} 
-                                    alt="Layout Preview" 
+                                    alt="Architectural Floor Plan Layout Scanner and Spatial Geometry Audit | KS Design Studio" 
                                     className={`w-full h-full object-contain transition-all duration-1000 ${isScanning ? 'blur-sm' : ''} ${view === 'standard' ? 'grayscale' : ''}`} 
                                 />
                                 {view === 'optimized' && analysis && (

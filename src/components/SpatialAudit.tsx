@@ -84,7 +84,7 @@ const SpatialAudit: React.FC = () => {
             
             {selectedPlan ? (
               <>
-                <img src={selectedPlan} alt="Floor Plan" className="w-full h-full object-contain p-8" />
+                <img src={selectedPlan} alt="Architectural Floor Plan Blueprint Analysis and Spatial Zoning Audit | KS Design Studio" className="w-full h-full object-contain p-8" />
                 <div className="absolute inset-0 bg-zinc-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                    <button 
                      onClick={(e) => { e.stopPropagation(); setSelectedPlan(null); setResult(null); }}

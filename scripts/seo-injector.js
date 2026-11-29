@@ -204,6 +204,29 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
   const { h1, subject, loc, type } = details;
   const city = details.city || getCityForLocation(loc);
 
+  // Dynamic image selection and alt tag hardening based on typology/subject
+  let heroImg = 'https://ksdesignstudio.in/assets/images/hero_foyer.webp';
+  let imgType = 'Luxury Interior Design & Turnkey Architecture';
+  const subLower = (subject || '').toLowerCase();
+  if (subLower.includes('kitchen')) {
+    heroImg = 'https://ksdesignstudio.in/assets/images/ks_tectonic_kitchen.webp';
+    imgType = 'Modular Kitchen Architecture & Precision Joinery';
+  } else if (subLower.includes('bedroom') || subLower.includes('bungalow') || subLower.includes('villa')) {
+    heroImg = 'https://ksdesignstudio.in/assets/images/ks_monograph_bedroom.webp';
+    imgType = 'Bespoke Master Suite & Luxury Living Architecture';
+  } else if (subLower.includes('commercial') || subLower.includes('office')) {
+    heroImg = 'https://ksdesignstudio.in/assets/images/ks_corporate_office.webp';
+    imgType = 'Modern Corporate & Commercial Workspace Architecture';
+  } else if (subLower.includes('balcony') || subLower.includes('renovation')) {
+    heroImg = 'https://ksdesignstudio.in/assets/images/ks_balmoral_balcony.webp';
+    imgType = 'Biophilic Balcony & Contemporary Residential Architecture';
+  } else {
+    heroImg = 'https://ksdesignstudio.in/assets/images/ks_jade_living.webp';
+    imgType = 'Turnkey Residential Interior Design';
+  }
+
+  const hardenedAlt = `KS Design Studio | ${imgType} in ${loc}, ${city} — 45-Day Handover & 10-Year Warranty`;
+
   // Generate localized FAQs
   const faqs = [
     {
@@ -281,6 +304,14 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
             <a href="tel:+917020377693" style="border: 1px solid #1a1a1a; color: #1a1a1a; padding: 0.875rem 1.75rem; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.875rem; display: inline-block;">Direct Call: +91 70203 77693</a>
             <a href="https://wa.me/917020377693?text=${whatsappMessage}" target="_blank" rel="noopener noreferrer" style="background: #25D366; color: #ffffff; padding: 0.875rem 1.75rem; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.875rem; display: inline-block;">WhatsApp Enquiry (ksdesignstudio.in)</a>
           </div>
+
+          <!-- Featured Architectural Visual with Hardened Alt -->
+          <figure style="margin: 2rem 0; border-radius: 1.5rem; overflow: hidden; border: 1px solid #e5e5e5; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.06);">
+            <img src="${heroImg}" alt="${hardenedAlt}" width="1200" height="800" loading="eager" fetchpriority="high" style="width: 100%; height: auto; display: block; object-fit: cover;" />
+            <figcaption style="padding: 0.875rem 1.25rem; font-size: 0.8125rem; color: #666; font-weight: 500; border-top: 1px solid #f0f0f0;">
+              <strong>Featured Project:</strong> ${hardenedAlt}
+            </figcaption>
+          </figure>
 
           <!-- AI Overview / SGE Direct Answer Block -->
           <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #D4AF37; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">

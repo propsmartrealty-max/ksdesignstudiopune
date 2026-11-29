@@ -30,7 +30,7 @@ const BlogDetail: React.FC = () => {
         </div>
 
         <div className="aspect-[21/9] rounded-3xl overflow-hidden mb-20 shadow-2xl">
-           <img src={blog.imageUrl} alt={blog.title} className="w-full h-full object-cover" />
+           <img src={blog.imageUrl} alt={`${blog.title} — Comprehensive Interior Architecture Guide | KS Design Studio`} className="w-full h-full object-cover" />
         </div>
 
         <div className="prose prose-stone max-w-none text-stone-600 space-y-8 leading-relaxed text-lg font-light">

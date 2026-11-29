@@ -71,7 +71,7 @@ const MagazineArticle: React.FC = () => {
         >
           <img 
             src={article.coverImage} 
-            alt={article.title} 
+            alt={`${article.title} — Architectural Journal Monograph | KS Design Studio`} 
             className="w-full h-full object-cover scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/40 to-transparent" />

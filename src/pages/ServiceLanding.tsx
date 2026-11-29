@@ -111,7 +111,7 @@ const ServiceLanding: React.FC = () => {
           <div className="hidden lg:block w-[400px] h-[500px] rounded-[3rem] overflow-hidden relative glass-premium shadow-2xl skew-y-1">
              <img 
                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200" 
-               alt={`${formattedService} Pune`} 
+               alt={`${formattedService} in ${formattedLocation} | Bespoke Architecture & Turnkey Execution by KS Design Studio`} 
                className="w-full h-full object-cover opacity-80"
                loading="lazy"
                decoding="async"

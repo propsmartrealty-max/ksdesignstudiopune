@@ -23,7 +23,7 @@ const MagazineLanding: React.FC = () => {
           <Link to={`/magazine/${featuredArticle.slug}`} className="group block relative overflow-hidden rounded-[2rem] aspect-[16/9] md:aspect-[21/9]">
             <img 
               src={featuredArticle.coverImage} 
-              alt={featuredArticle.title} 
+              alt={`${featuredArticle.title} — Architectural Journal Feature | KS Design Studio`} 
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2000ms] ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
@@ -61,7 +61,7 @@ const MagazineLanding: React.FC = () => {
                 <div className="relative overflow-hidden rounded-[2rem] aspect-square md:aspect-[4/3] mb-6">
                   <img 
                     src={article.coverImage} 
-                    alt={article.title} 
+                    alt={`${article.title} — Luxury Interior Monograph | KS Design Studio`} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                   />
                 </div>

@@ -51,7 +51,7 @@ const LiveWalkthrough: React.FC = () => {
           <div className="absolute inset-0 transition-luxury">
             <img 
               src={scenes[currentScene].url} 
-              alt="Walkthrough Scene" 
+              alt={`Interactive 3D Virtual Interior Walkthrough - ${scenes[currentScene]?.title || 'Living Space'} | KS Design Studio`} 
               className="w-full h-full object-cover opacity-90 scale-105 animate-slow-zoom"
             />
           </div>

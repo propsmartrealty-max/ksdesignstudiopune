@@ -79,7 +79,7 @@ const VisionLab: React.FC = () => {
               <input type="file" ref={fileInputRef} className="hidden" accept="image/*" aria-label="Upload reference design image" onChange={handleImageUpload} />
               {selectedImage ? (
                 <div className="relative w-full aspect-square">
-                  <img src={selectedImage} alt="User Uploaded Vision Reference" className="w-full h-full object-cover rounded-2xl shadow-2xl" />
+                  <img src={selectedImage} alt="Client Uploaded Architectural Interior Inspiration Reference | KS Design Studio" className="w-full h-full object-cover rounded-2xl shadow-2xl" />
                   <button onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }} aria-label="Remove uploaded image" className="absolute top-4 right-4 bg-black/80 p-2 rounded-full hover:bg-red-500 transition-all shadow-xl"><X size={18} /></button>
                 </div>
               ) : (
@@ -110,7 +110,7 @@ const VisionLab: React.FC = () => {
             ) : result ? (
               <div className="w-full h-full animate-fade-in flex flex-col md:flex-row">
                 <div className="md:w-1/2 relative overflow-hidden h-[600px] md:h-auto">
-                  <img src={result.image} alt="AI Vision" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[3s]" />
+                  <img src={result.image} alt="AI Architectural Interior Visualization & Space Planning Concept | KS Design Studio" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[3s]" />
                 </div>
                 <div className="md:w-1/2 p-16 flex flex-col justify-between bg-white/40 backdrop-blur-2xl text-left border-l border-white/40">
                    <div className="space-y-8">

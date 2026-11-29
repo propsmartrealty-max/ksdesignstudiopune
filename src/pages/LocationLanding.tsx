@@ -94,7 +94,7 @@ const LocationLanding: React.FC = () => {
           <div className="hidden lg:block w-[400px] h-[500px] rounded-[3rem] overflow-hidden relative glass-premium shadow-2xl skew-y-1">
              <img 
                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200" 
-               alt={`${formattedLocation} Interiors`} 
+               alt={`Luxury Turnkey Residential Interior Design in ${formattedLocation}, ${city} | KS Design Studio`} 
                className="w-full h-full object-cover opacity-80"
                loading="lazy"
                decoding="async"

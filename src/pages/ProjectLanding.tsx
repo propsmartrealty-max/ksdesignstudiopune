@@ -46,7 +46,7 @@ const ProjectLanding: React.FC = () => {
           <div className="flex-grow aspect-video lg:aspect-square max-w-xl bg-zinc-100 rounded-[4rem] relative overflow-hidden shadow-2xl">
              <img 
                src={existingProject?.imageUrl || "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200"} 
-               alt={`${formattedProject} Interiors`} 
+               alt={`Bespoke Luxury Turnkey Interior Architecture for ${formattedProject} | KS Design Studio`} 
                className="w-full h-full object-cover opacity-80"
                loading="lazy"
                decoding="async"

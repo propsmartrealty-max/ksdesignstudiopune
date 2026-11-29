@@ -256,15 +256,48 @@ const IMAGE_ASSETS = [
     images: [
       {
         url: 'https://ksdesignstudio.in/assets/images/ks_corporate_office.webp',
-        title: 'Modern Corporate Office Interior Architecture Pune',
+        title: 'Modern Corporate Office Interior Architecture Pune & Mumbai',
         caption: 'High-performance IT office interior with acoustic zoning and ergonomic layout.',
         geo: 'Pune, Maharashtra, India'
       },
       {
         url: 'https://ksdesignstudio.in/assets/images/service_office.webp',
         title: 'Executive Atelier & Commercial Workspace Design',
-        caption: 'Turnkey commercial space planning and executive cabin interior design in Pune.',
+        caption: 'Turnkey commercial space planning and executive cabin interior design in Pune & Mumbai.',
         geo: 'Pune, Maharashtra, India'
+      }
+    ]
+  },
+  {
+    page: '/interiors-in/bandra-west',
+    images: [
+      {
+        url: 'https://ksdesignstudio.in/assets/images/blog_bandra_bohemian.webp',
+        title: 'Luxury Interior Designers in Bandra West Mumbai | KS Design Studio',
+        caption: 'Bespoke coastal luxury and bohemian modern interior architecture in Bandra West.',
+        geo: 'Bandra West, Mumbai, Maharashtra, India'
+      }
+    ]
+  },
+  {
+    page: '/interiors-in/worli',
+    images: [
+      {
+        url: 'https://ksdesignstudio.in/assets/images/blog_mumbai_minimalism.webp',
+        title: 'Luxury Sea-Facing High-Rise Interior Designers in Worli Mumbai',
+        caption: 'Contemporary architectural minimalism and turnkey interior execution in Worli.',
+        geo: 'Worli, Mumbai, Maharashtra, India'
+      }
+    ]
+  },
+  {
+    page: '/interiors-in/juhu',
+    images: [
+      {
+        url: 'https://ksdesignstudio.in/assets/images/ks_jade_living.webp',
+        title: 'Ultra-Luxury Villa & Bungalow Interior Designers in Juhu Mumbai',
+        caption: 'Artisanal stone, biophilic flow, and smart home automation for Juhu private estates.',
+        geo: 'Juhu, Mumbai, Maharashtra, India'
       }
     ]
   }

@@ -67,7 +67,7 @@ const ProjectDetail: React.FC = () => {
           animate={{ scale: 1 }}
           transition={{ duration: 2, ease: "easeOut" }}
           src={project.imageUrl} 
-          alt={project.title} 
+          alt={`${project.title} - ${project.location} Luxury Turnkey Interior Architecture | KS Design Studio`} 
           className="w-full h-full object-cover opacity-60"
         />
         

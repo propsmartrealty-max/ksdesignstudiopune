@@ -7,7 +7,7 @@ export default function Hero() {
       {/* High-fidelity LCP background image with smooth slow zoom animation */}
       <img
         src={heroFoyer}
-        alt="KS Design Studio Pune | Premium Residential Interiors & Bungalows"
+        alt="KS Design Studio | Luxury Turnkey Residential Interior Designers in Pune & Mumbai"
         fetchPriority="high"
         loading="eager"
         decoding="async"

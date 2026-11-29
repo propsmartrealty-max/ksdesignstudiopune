@@ -113,7 +113,7 @@ const AIDesignStudio: React.FC = () => {
         <div className="relative aspect-square lg:aspect-[4/5] w-full bg-white/2 rounded-[3rem] border border-white/5 overflow-hidden flex items-center justify-center group shadow-inner">
           {generatedImage ? (
             <>
-              <img src={generatedImage} alt="Render" className="w-full h-full object-cover animate-fade-in" />
+              <img src={generatedImage} alt="AI-Generated Architectural 3D Spatial Interior Concept | KS Design Studio" className="w-full h-full object-cover animate-fade-in" />
               <div className="absolute inset-0 bg-charcoal/60 opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-center space-y-4 backdrop-blur-sm">
                 <div className="flex space-x-4">
                   <button 

@@ -153,7 +153,7 @@ const AIAssistant: React.FC = () => {
                   }`}
                 >
                   {msg.image && (
-                    <img src={msg.image} alt="Spatial Reference" className="w-full rounded-2xl mb-5 border border-white/10" />
+                    <img src={msg.image} alt="Architectural Spatial Consultation Reference Image | KS Design Studio" className="w-full rounded-2xl mb-5 border border-white/10" />
                   )}
                   <div className="whitespace-pre-wrap font-light">{msg.text}</div>
                   
@@ -212,7 +212,7 @@ const AIAssistant: React.FC = () => {
           <div className="p-10 bg-white border-t border-zinc-100">
             {selectedImage && (
               <div className="mb-6 relative inline-block group">
-                <img src={selectedImage} alt="Reference" className="h-28 w-28 object-cover rounded-2xl border-4 border-white shadow-2xl relative z-10" />
+                <img src={selectedImage} alt="Interior Material Specification and Layout Design Reference | KS Design Studio" className="h-28 w-28 object-cover rounded-2xl border-4 border-white shadow-2xl relative z-10" />
                 <button 
                   onClick={() => setSelectedImage(null)}
                   aria-label="Remove attached image"
