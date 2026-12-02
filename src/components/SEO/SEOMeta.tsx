@@ -39,10 +39,52 @@ const SEOMeta: React.FC = () => {
       const builderStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
       title = `Interior Design for ${builderStr} | KS Design Studio`;
       description = `Turnkey luxury interior design packages tailored for ${builderStr} residential developments across Pune and Mumbai.`;
+    } else if (path.startsWith('/service/')) {
+      const locStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const srvStr = path.split('/')[3]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const city = isMumbaiLocation(locStr || '') ? 'Mumbai' : 'Pune';
+      const candidate = `${srvStr} in ${locStr}, ${city} | KS Design Studio`;
+      title = candidate.length <= 60 ? candidate : `${srvStr} in ${locStr} | KS Design Studio`;
+      description = `Expert ${srvStr} in ${locStr}, ${city} by KS Design Studio. Factory-finished modulars, 45-day handover, and 10-year warranty.`;
+    } else if (path.startsWith('/interiors-at/')) {
+      const projStr = path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      title = `Interior Design for ${projStr} | KS Design Studio`;
+      description = `Bespoke turnkey 2 BHK, 3 BHK & luxury interiors for ${projStr}. Vastu-compliant planning and German CNC finish.`;
+    } else if (path === '/portfolio') {
+      title = `Luxury Interior Portfolio | KS Design Studio`;
+      description = `Explore completed 2 BHK, 3 BHK, villa, and commercial interior projects across Pune and Mumbai by KS Design Studio.`;
+    } else if (path === '/services') {
+      title = `Turnkey Interior Services Pune & Mumbai | KS Design Studio`;
+      description = `End-to-end residential and commercial interior design, modular kitchens, wardrobes, and renovations in Pune & Mumbai.`;
+    } else if (path === '/pricing') {
+      title = `2026 Interior Cost Calculator Pune & Mumbai | KS Design Studio`;
+      description = `Instant 2 BHK, 3 BHK, and Villa interior design cost estimator for Pune and Mumbai. Transparent fixed-price BOQ.`;
+    } else if (path === '/about') {
+      title = `About KS Design Studio | Principal Architect Komal Sharma`;
+      description = `Meet KS Design Studio led by Principal Architect Komal Sharma in Wakad, Pune — serving Pune & Mumbai luxury residences.`;
+    } else if (path === '/contact') {
+      title = `Book Interior Design Consultation | KS Design Studio`;
+      description = `Schedule a free 3D design consultation at KS Design Studio, 623 Vision One Mall, Wakad, Pune or call +91 70203 77693.`;
+    } else if (path === '/design-ideas') {
+      title = `Luxury Interior Design Ideas | KS Design Studio`;
+      description = `Curated living room, modular kitchen, bedroom, and wardrobe design ideas for modern Pune & Mumbai homes.`;
+    } else if (path === '/knowledge') {
+      title = `Interior Design Knowledge Hub | KS Design Studio`;
+      description = `Architectural standards, Vastu planning guides, lighting lux benchmarks, and material checklists by KS Design Studio.`;
     }
 
     // Update standard tags
     document.title = title;
+
+    // Update Canonical Link dynamically on client-side navigation
+    const canonicalUrl = `https://ksdesignstudio.in${path === '/' ? '' : path.replace(/\/+$/, '')}`;
+    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
     
     // Update or create Meta Tags
     const setMetaTag = (name: string, content: string, isProperty = false) => {

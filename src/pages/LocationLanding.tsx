@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { SEO_LOCATIONS, SEO_PROPERTY_TYPES, PUNE_NEIGHBORHOOD_USPS, GEO_COORDINATES, ALL_MUMBAI_LOCATIONS } from '../registry/seo_registry';
 import { MapPin, CheckCircle, ArrowRight, Star, Map as MapIcon } from 'lucide-react';
-import { generateDynamicCopy } from '../utils/copyEngine';
+import { generateDynamicCopy, stripHtml } from '../utils/copyEngine';
 import SEOClusterLinks from '../components/SEO/SEOClusterLinks';
 import KnowledgeGraph from '../components/SEO/KnowledgeGraph';
 import BreadcrumbSchema from '../components/SEO/BreadcrumbSchema';
@@ -25,7 +25,7 @@ const LocationLanding: React.FC = () => {
     "@type": "HomeAndConstructionBusiness",
     "name": `KS Design Studio - ${formattedLocation}, ${city}`,
     "image": "https://ksdesignstudio.in/logo.png",
-    "description": uniqueCopy,
+    "description": stripHtml(uniqueCopy),
     "areaServed": {
       "@type": "City",
       "name": `${formattedLocation}, ${city}`

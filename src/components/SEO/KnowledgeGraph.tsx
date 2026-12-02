@@ -19,7 +19,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ location, servic
     "name": "KS Design Studio",
     "url": SITE_URL,
     "logo": `${SITE_URL}/logo.png`,
-    "image": `${SITE_URL}/office-exterior.jpg`,
+    "image": `${SITE_URL}/assets/images/hero_foyer.webp`,
     "description": "Premier Turnkey Luxury Interior Design & Architecture Studio serving Pune and Mumbai, specializing in bespoke residences, luxury apartments, and penthouses.",
     "address": {
       "@type": "PostalAddress",
@@ -34,7 +34,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ location, servic
       "latitude": 18.5996,
       "longitude": 73.7486
     },
-    "telephone": "+91-7020377693",
+    "telephone": "+91 70203 77693",
     "priceRange": "₹₹₹₹",
     "areaServed": location ? {
       "@type": "City",
@@ -48,7 +48,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ location, servic
       "ratingValue": "4.9",
       "bestRating": "5",
       "worstRating": "1",
-      "ratingCount": "127"
+      "ratingCount": "184"
     },
     "sameAs": [
       "https://www.instagram.com/ksdesignstudiopune/",
@@ -143,7 +143,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ location, servic
       },
       "image": {
         "@type": "ImageObject",
-        "url": `${SITE_URL}/office-exterior.jpg`,
+        "url": `${SITE_URL}/assets/images/hero_foyer.webp`,
         "caption": `Premium ${targetName} by top interior designers in ${location || 'Pune'}`
       },
       "offers": costEstimate ? {

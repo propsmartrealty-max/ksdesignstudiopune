@@ -4,6 +4,7 @@ import { MapPin, CheckCircle, ArrowRight, Building, ShieldCheck, Trophy } from '
 import { PROJECTS } from '../constants';
 import SEOClusterLinks from '../components/SEO/SEOClusterLinks';
 import KnowledgeGraph from '../components/SEO/KnowledgeGraph';
+import BreadcrumbSchema from '../components/SEO/BreadcrumbSchema';
 
 const ProjectLanding: React.FC = () => {
   const { projectName } = useParams<{ projectName: string }>();
@@ -16,6 +17,11 @@ const ProjectLanding: React.FC = () => {
 
   return (
     <div className="pt-32 pb-20 bg-white relative overflow-hidden">
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'Portfolio', url: '/portfolio' },
+        { name: `Interiors at ${formattedProject}`, url: window.location.pathname }
+      ]} />
       <KnowledgeGraph builder={formattedProject} />
       <div className="absolute inset-0 architect-grid opacity-5 pointer-events-none" />
       

@@ -1,10 +1,11 @@
 import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { MapPin, CheckCircle, ArrowRight, Star, Settings } from 'lucide-react';
-import { generateDynamicCopy } from '../utils/copyEngine';
+import { generateDynamicCopy, stripHtml } from '../utils/copyEngine';
 import { GEO_COORDINATES } from '../registry/seo_registry';
 import SEOClusterLinks from '../components/SEO/SEOClusterLinks';
 import KnowledgeGraph from '../components/SEO/KnowledgeGraph';
+import BreadcrumbSchema from '../components/SEO/BreadcrumbSchema';
 
 const ServiceLanding: React.FC = () => {
   const { serviceName, locationSlug, serviceSlug } = useParams<{ serviceName?: string, locationSlug?: string, serviceSlug?: string }>();
@@ -49,14 +50,16 @@ const ServiceLanding: React.FC = () => {
     "@type": "Service",
     "serviceType": formattedService,
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "KS Design Studio"
+      "@type": "HomeAndConstructionBusiness",
+      "name": "KS Design Studio",
+      "image": "https://ksdesignstudio.in/logo.png",
+      "telephone": "+91 70203 77693"
     },
     "areaServed": {
       "@type": "City",
       "name": formattedLocation
     },
-    "description": uniqueCopy,
+    "description": stripHtml(uniqueCopy),
     "name": `${formattedService} in ${formattedLocation}`
   };
 
@@ -75,6 +78,11 @@ const ServiceLanding: React.FC = () => {
 
   return (
     <div className="pt-32 pb-20 bg-white relative overflow-hidden" itemScope itemType="https://schema.org/Service">
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'Services', url: '/services' },
+        { name: `${formattedService} in ${formattedLocation}`, url: window.location.pathname }
+      ]} />
       <script type="application/ld+json">
         {JSON.stringify(faqSchema)}
       </script>

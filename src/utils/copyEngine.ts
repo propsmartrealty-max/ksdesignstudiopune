@@ -1,3 +1,13 @@
+const MUMBAI_CORRIDORS = new Set([
+  'mumbai', 'bandra', 'bandra west', 'bandra east', 'juhu', 'juhu scheme', 'worli', 'worli sea face',
+  'lower parel', 'prabhadevi', 'dadar', 'mahalaxmi', 'peddar road', 'breach candy', 'colaba',
+  'marine drive', 'south mumbai', 'malabar hill', 'khar', 'khar west', 'santacruz', 'vile parle',
+  'andheri', 'andheri west', 'andheri east', 'lokhandwala', 'versova', 'goregaon', 'malad',
+  'malad west', 'kandivali', 'borivali', 'borivali west', 'powai', 'bkc', 'chembur', 'ghatkopar',
+  'mulund', 'thane', 'majiwada', 'ghodbunder road', 'hiranandani estate', 'navi mumbai', 'vashi',
+  'nerul', 'belapur', 'kharghar', 'palm beach road', 'seawoods'
+]);
+
 // Deterministic pseudo-random number generator based on a string seed
 // This ensures that the same URL path always gets the exact same copy.
 function mulberry32(a: number) {
@@ -200,13 +210,21 @@ const GENERIC_INTROS = [
   "Recognized as the #1 premium design studio outperforming standard contractors for {SUBJECT}."
 ];
 const GENERIC_BODIES = [
-  "As Pune's leading luxury interior design firm, we merge structural integrity with bespoke aesthetic vocabularies.",
+  "As {CITY}'s leading luxury interior design firm, we merge structural integrity with bespoke aesthetic vocabularies.",
   "Our proprietary execution framework ensures that the delivery of your space is as flawless as the initial 3D visualization."
 ];
 const GENERIC_OUTROS = [
   "Experience the zenith of A-grade interior architecture.",
-  "Your sanctuary, engineered to perfection by Pune's #1 design team."
+  "Your sanctuary, engineered to perfection by {CITY}'s #1 design team."
 ];
+
+export function stripHtml(html: string): string {
+  return html.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function getCityLabel(formattedLocation: string): string {
+  return MUMBAI_CORRIDORS.has(formattedLocation.toLowerCase()) ? 'Mumbai' : 'Pune';
+}
 
 export function generateDynamicCopy(seedString: string, subject: string, location: string = "Pune"): string {
   const seed = generateSeed(seedString);
@@ -214,6 +232,7 @@ export function generateDynamicCopy(seedString: string, subject: string, locatio
   
   // Format location string to match object keys (e.g. "koregaon-park" -> "Koregaon Park")
   const formattedLocation = location.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const cityLabel = getCityLabel(formattedLocation);
 
   let intro = "";
   let body = "";
@@ -225,18 +244,19 @@ export function generateDynamicCopy(seedString: string, subject: string, locatio
     outro = LOCATION_CONTEXT[formattedLocation].outro;
   } else {
     intro = GENERIC_INTROS[Math.floor(random() * GENERIC_INTROS.length)].replace('{SUBJECT}', subject);
-    body = GENERIC_BODIES[Math.floor(random() * GENERIC_BODIES.length)];
-    outro = GENERIC_OUTROS[Math.floor(random() * GENERIC_OUTROS.length)];
+    body = GENERIC_BODIES[Math.floor(random() * GENERIC_BODIES.length)].replace('{CITY}', cityLabel);
+    outro = GENERIC_OUTROS[Math.floor(random() * GENERIC_OUTROS.length)].replace('{CITY}', cityLabel);
   }
 
   let fullCopy = `<p class="mb-4">${intro}</p><p class="mb-4">${body}</p><p class="italic text-brass font-serif">${outro}</p>`;
 
-  // Contextual Inline Backlink Injection
+  // Contextual Inline Backlink Injection (only canonical sitemap URLs)
   if (random() > 0.3) {
     fullCopy = fullCopy.replace(/Pune/g, '<a href="/interiors-in/pune" class="font-medium hover:text-brass transition-colors decoration-brass/30 underline underline-offset-4">Pune</a>');
+    fullCopy = fullCopy.replace(/Mumbai/g, '<a href="/interiors-in/bandra" class="font-medium hover:text-brass transition-colors decoration-brass/30 underline underline-offset-4">Mumbai</a>');
   }
   if (random() > 0.5) {
-    fullCopy = fullCopy.replace(/luxury/gi, '<a href="/services/luxury-apartments" class="font-medium hover:text-brass transition-colors decoration-brass/30 underline underline-offset-4">luxury</a>');
+    fullCopy = fullCopy.replace(/luxury/gi, '<a href="/services/luxury-interior-designers" class="font-medium hover:text-brass transition-colors decoration-brass/30 underline underline-offset-4">luxury</a>');
   }
 
   return fullCopy;
@@ -245,12 +265,13 @@ export function generateDynamicCopy(seedString: string, subject: string, locatio
 export function generateDynamicMeta(seedString: string, subject: string, location: string = "Pune"): string {
    const seed = generateSeed(seedString + "_meta");
    const random = mulberry32(seed);
+   const cityLabel = getCityLabel(location);
    
    const desc = [
-     `Ranked #1 for A-grade ${subject} in ${location}. View our premium portfolio and request a consultation with Pune's top interior designers today.`,
+     `Ranked #1 for A-grade ${subject} in ${location}. View our premium portfolio and request a consultation with ${cityLabel}'s top interior designers today.`,
      `Looking for the best ${subject} in ${location}? KS Design Studio delivers uncompromising luxury and A-grade turnkey execution.`,
      `Top-rated ${subject} tailored for elite patrons in ${location}. Discover our A-grade design philosophy.`,
-     `Bespoke ${subject} solutions featuring premium materials and flawless A-grade delivery across ${location}, Pune.`
+     `Bespoke ${subject} solutions featuring premium materials and flawless A-grade delivery across ${location}, ${cityLabel}.`
    ];
 
    return desc[Math.floor(random() * desc.length)];

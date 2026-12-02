@@ -4,6 +4,7 @@ import { MapPin, CheckCircle, ArrowRight, Building2, ShieldCheck, Grid } from 'l
 import { BUILDERS } from '../registry/seo_registry';
 import SEOClusterLinks from '../components/SEO/SEOClusterLinks';
 import KnowledgeGraph from '../components/SEO/KnowledgeGraph';
+import BreadcrumbSchema from '../components/SEO/BreadcrumbSchema';
 
 const BuilderLanding: React.FC = () => {
   const { builderName } = useParams<{ builderName: string }>();
@@ -17,6 +18,11 @@ const BuilderLanding: React.FC = () => {
 
   return (
     <div className="pt-32 pb-20 bg-white relative overflow-hidden">
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'Projects', url: '/portfolio' },
+        { name: `${formattedBuilder} Interiors`, url: window.location.pathname }
+      ]} />
       <KnowledgeGraph builder={formattedBuilder} />
       <div className="absolute inset-0 architect-grid opacity-5 pointer-events-none" />
       
