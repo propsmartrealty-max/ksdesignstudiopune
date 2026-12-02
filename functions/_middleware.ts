@@ -52,13 +52,13 @@ export const onRequest: PagesFunction = async (context) => {
   const response = await next();
 
   // 6. SPA Routing Fallback for Client-Side Routes:
-  // If asset server returns 404 on an HTML route, serve index.html with 200 so React Router handles it
+  // If asset server returns 404 on an HTML route, serve root index.html (/) with 200 so React Router handles it
   if (response.status === 404 && !isStaticAssetPath && context.env && (context.env as any).ASSETS) {
     try {
-      const spaRequest = new Request(new URL('/index.html', url.origin), request);
+      const spaRequest = new Request(new URL('/', url.origin), { method: 'GET', headers: request.headers });
       const spaResponse = await (context.env as any).ASSETS.fetch(spaRequest);
       if (spaResponse.status === 200) {
-        const modifiedResponse = new Response(spaResponse.body, spaResponse);
+        const modifiedResponse = new Response(spaResponse.body, { status: 200, headers: spaResponse.headers });
         modifiedResponse.headers.set('Content-Type', 'text/html; charset=utf-8');
         return modifiedResponse;
       }
