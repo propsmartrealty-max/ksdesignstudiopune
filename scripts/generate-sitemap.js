@@ -3,53 +3,57 @@ import path from 'path';
 
 // Target High-Value Pune, PCMC & Mumbai Micro-Markets
 const TARGET_MARKETS = [
-  // Pune Prime & IT Hubs
-  "Baner", "Baner Annexe", "Balewadi", "Mahalunge", "Sus", "Pashan", "Aundh", "Bavdhan", "Kothrud", "Warje",
-  "Karve Nagar", "Erandwane", "Prabhat Road", "Shivaji Nagar", "Model Colony", "SB Road", "University Road",
-  "Law College Road", "Deccan", "FC Road", "JM Road", "Punawale", "Tathawade", "Ravet", "Kiwale", "Mamurdi",
+  // Pune Prime & West Corridors
+  "Pune", "Baner", "Baner Annexe", "Balewadi", "Balewadi High Street", "Mahalunge", "Sus", "Pashan", "Aundh", "Bavdhan", "Kothrud", "Warje",
+  "Karve Nagar", "Erandwane", "Prabhat Road", "Bhandarkar Road", "Shivajinagar", "Model Colony", "SB Road", "University Road",
+  "Law College Road", "Deccan", "FC Road", "JM Road", "Punawale", "Tathawade", "Ravet", "Kiwale", "Mamurdi", "Gahunje",
   
   // PCMC & Industrial Tech Hubs
-  "Hinjewadi", "Hinjewadi Phase 1", "Hinjewadi Phase 2", "Hinjewadi Phase 3", "Wakad", "Pimple Saudagar",
+  "PCMC", "Hinjewadi", "Hinjewadi Phase 1", "Hinjewadi Phase 2", "Hinjewadi Phase 3", "Wakad", "Pimple Saudagar",
   "Pimple Nilakh", "Pimple Gurav", "Kalewadi", "Thergaon", "Nigdi", "Pimpri", "Chinchwad", "Akurdi",
   "Pradhikaran", "Bhosari", "Moshi", "Spine Road", "Chikhali", "Charholi", "Dighi", "Talawade", "Sangvi",
-  "Dapodi", "Kasarwadi",
+  "Dapodi", "Kasarwadi", "Chakan", "Talegaon",
 
   // East Pune Elite Hubs
-  "Kharadi", "New Kharadi", "Viman Nagar", "Koregaon Park", "Kalyani Nagar", "Magarpatta", "Mundhwa", "Hadapsar",
+  "Kharadi", "New Kharadi", "Viman Nagar", "Koregaon Park", "Boat Club Road", "Sopaan Baug", "Kalyani Nagar", "Magarpatta", "Mundhwa", "Hadapsar",
   "Manjari", "Wagholi", "Lohegaon", "Dhanori", "Yerawada", "Keshav Nagar", "Vishrantwadi",
 
   // South & Central Pune
   "NIBM", "NIBM Road", "Mohammed Wadi", "Undri", "Kondhwa", "Pisoli", "Bibwewadi", "Katraj", "Narhe",
-  "Sinhagad Road", "Ambegaon", "Dhankawadi", "Wanowrie", "Amanora", "Camp", "Swargate", "Sadashiv Peth",
+  "Sinhagad Road", "Ambegaon", "Dhankawadi", "Wanowrie", "Amanora", "Salisbury Park", "Camp", "Swargate", "Sadashiv Peth",
   "Narayan Peth", "Shukrawar Peth",
 
-  // Mumbai Elite & Coastal
-  "Bandra", "Bandra West", "Bandra East", "Juhu", "Juhu Scheme", "Worli", "Worli Sea Face", "Lower Parel",
-  "Prabhadevi", "Dadar", "Mahalaxmi", "Peddar Road", "Breach Candy", "Colaba", "Marine Drive", "South Mumbai",
-  "Malabar Hill", "Khar", "Santacruz", "Vile Parle",
+  // Mumbai Elite & South Mumbai
+  "Mumbai", "Bandra", "Bandra West", "Bandra East", "Pali Hill", "Carter Road", "Juhu", "Juhu Scheme", "Worli", "Worli Sea Face", "Lower Parel",
+  "Prabhadevi", "Dadar", "Mahalaxmi", "Tardeo", "Peddar Road", "Breach Candy", "Altamount Road", "Walkeshwar", "Napean Sea Road",
+  "Colaba", "Marine Drive", "Cuffe Parade", "Byculla", "South Mumbai", "Malabar Hill", "Khar", "Khar West", "Santacruz", "Vile Parle", "Matunga", "Wadala",
 
   // Mumbai Western & Central Corridors
-  "Andheri", "Andheri West", "Andheri East", "Lokhandwala", "Versova", "Goregaon", "Malad", "Kandivali",
-  "Borivali", "Powai", "BKC", "Chembur", "Ghatkopar", "Mulund",
+  "Andheri", "Andheri West", "Andheri East", "Lokhandwala", "Versova", "Oshiwara", "Jogeshwari", "Goregaon", "Malad", "Kandivali",
+  "Borivali", "Dahisar", "Mira Road", "Powai", "Chandivali", "Saki Naka", "BKC", "Kurla", "Chembur", "Ghatkopar", "Vikhroli", "Kanjurmarg", "Mulund", "Sion",
 
   // Thane & Navi Mumbai
-  "Thane", "Majiwada", "Ghodbunder Road", "Hiranandani Estate", "Navi Mumbai", "Vashi", "Nerul", "Belapur",
-  "Kharghar", "Palm Beach Road", "Seawoods"
+  "Thane", "Thane West", "Majiwada", "Kolshet Road", "Pokhran Road", "Ghodbunder Road", "Hiranandani Estate",
+  "Navi Mumbai", "Vashi", "Sanpada", "Turbhe", "Nerul", "Belapur", "Kharghar", "Palm Beach Road", "Seawoods", "Ulwe", "Kamothe", "Panvel", "Airoli"
 ];
 
 const BUILDERS = {
-  "Godrej Properties": ["Godrej Hillside", "Godrej Park World", "Godrej Elements", "Godrej 24", "Godrej Rejuve"],
+  "Godrej Properties": ["Godrej Hillside", "Godrej Park World", "Godrej Elements", "Godrej 24", "Godrej Rejuve", "Godrej Reserve Kandivali", "Godrej Emerald Thane"],
   "VTP Realty": ["VTP Blue Waters", "VTP Bellissimo", "VTP Leonara", "VTP Belair", "VTP Pegasus", "VTP Altair"],
   "Kolte-Patil Developers": ["Life Republic", "24K Stargaze", "24K Atria", "Ivy Estate", "Centria"],
   "Kohinoor Group": ["Kohinoor Central Park", "Kohinoor Westview Reserve", "Kohinoor Sapphire", "Kohinoor Coral", "Kohinoor Grandeur"],
   "Mahindra Lifespaces": ["Mahindra Citadel", "Mahindra Happinest", "Mahindra Antheia"],
-  "Lodha": ["Lodha Belmondo", "Lodha Giardino", "Lodha Panache"],
+  "Lodha": ["Lodha Belmondo", "Lodha Giardino", "Lodha Panache", "Lodha Park Worli", "Lodha World Towers"],
+  "Oberoi Realty": ["Oberoi Sky City", "Oberoi Three Sixty West", "Oberoi Esquire Goregaon"],
+  "Rustomjee": ["Rustomjee Seasons BKC", "Rustomjee Elements Juhu", "Rustomjee Crown Prabhadevi"],
+  "Piramal Realty": ["Piramal Mahalaxmi", "Piramal Aranya Byculla", "Piramal Vaikunth Thane"],
+  "Hiranandani": ["Hiranandani Gardens Powai", "Hiranandani Estate Thane"],
   "Gera Developments": ["Gera World of Joy", "Gera Planet of Joy", "Gera Island of Joy", "Gera Admeasuring"],
   "Panchshil Realty": ["Panchshil Towers", "Trump Towers Pune", "Yoo Pune", "One North"],
   "Rohan Builders": ["Rohan Abhilasha", "Rohan Leher", "Rohan Nidita", "Rohan Tarang"],
   "Pride Group": ["Pride World City", "Pride Platinum", "Pride Ashiyana"],
   "Paranjape Schemes": ["Blue Ridge", "Forest Trails", "Athashri"],
-  "Kalpataru": ["Kalpataru Jade Residences", "Kalpataru Serenity", "Kalpataru Splendour"],
+  "Kalpataru": ["Kalpataru Jade Residences", "Kalpataru Serenity", "Kalpataru Splendour", "Kalpataru Avana Parel"],
   "Kasturi Housing": ["The Balmoral Riverside", "Apostrophe", "Legacy"],
   "Nyati Group": ["Nyati Elysia", "Nyati Equinox", "Nyati Exuberance"]
 };
@@ -451,12 +455,23 @@ function generateSitemaps() {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>KS Design Studio - Areas We Serve (Page ${i + 1})</title>
-  <meta name="description" content="Directory of interior design services across Pune & Mumbai (Page ${i + 1}).">
+  <title>KS Design Studio - Pune &amp; Mumbai Interior Design Directory (Page ${i + 1})</title>
+  <meta name="description" content="Complete micro-location directory of KS Design Studio luxury turnkey interior design, modular kitchens, and cost guides across Pune, PCMC &amp; Mumbai (Page ${i + 1} of ${totalPages}).">
+  <link rel="canonical" href="https://ksdesignstudio.in/${fileName.replace(/\.html$/, '')}">
   <meta name="robots" content="index, follow">
 </head>
-<body style="font-family: system-ui, sans-serif; padding: 2rem; max-width: 1200px; margin: 0 auto;">
-  <h1>KS Design Studio - Coverage Areas (Page ${i + 1} of ${totalPages})</h1>
+<body style="font-family: system-ui, sans-serif; padding: 2rem; max-width: 1200px; margin: 0 auto; color: #1a1a1a;">
+  <header style="border-bottom: 1px solid #e5e5e5; padding-bottom: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+    <a href="/" style="font-weight: 900; font-size: 1.25rem; color: #1a1a1a; text-decoration: none;">KS DESIGN STUDIO</a>
+    <nav style="display: flex; gap: 1rem; font-size: 0.875rem;">
+      <a href="/" style="color: #444;">Home</a>
+      <a href="/services" style="color: #444;">Services</a>
+      <a href="/portfolio" style="color: #444;">Portfolio</a>
+      <a href="/pricing" style="color: #444;">Cost Calculator</a>
+      <a href="/contact" style="color: #D4AF37; font-weight: 700;">Book Consultation</a>
+    </nav>
+  </header>
+  <h1>KS Design Studio — Pune &amp; Mumbai Micro-Location Directory (Page ${i + 1} of ${totalPages})</h1>
   <div style="margin-bottom: 20px;">
     ${Array.from({ length: totalPages }).map((_, idx) => 
       `<a href="${idx === 0 ? 'locations.html' : `locations-${idx + 1}.html`}" style="margin-right: 10px; font-weight: ${idx === i ? 'bold' : 'normal'};">Page ${idx + 1}</a>`

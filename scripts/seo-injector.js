@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { generateDynamicCopy, generateDynamicMeta, generateProjectCopy } from '../src/utils/copyEngine.ts';
-import { GEO_COORDINATES, PUNE_MARKETS } from '../src/registry/seo_registry.ts';
+import { GEO_COORDINATES, ALL_MUMBAI_LOCATIONS, PUNE_NEIGHBORHOOD_USPS } from '../src/registry/seo_registry.ts';
 
 const publicDir = path.join(process.cwd(), 'dist');
 const routesPath = path.join(publicDir, 'routes.json');
@@ -21,21 +21,19 @@ function capitalize(str) {
   return str.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
-// Mumbai locations detection
-const MUMBAI_LOCATIONS = new Set([
-  'Bandra', 'Bandra West', 'Bandra East', 'Juhu', 'Juhu Scheme', 'Worli', 'Worli Sea Face',
-  'Lower Parel', 'Prabhadevi', 'Dadar', 'Mahalaxmi', 'Peddar Road', 'Breach Candy', 'Colaba',
-  'Marine Drive', 'South Mumbai', 'Malabar Hill', 'Khar', 'Santacruz', 'Vile Parle', 'Andheri',
-  'Andheri West', 'Andheri East', 'Lokhandwala', 'Versova', 'Goregaon', 'Malad', 'Kandivali',
-  'Borivali', 'Powai', 'BKC', 'Chembur', 'Ghatkopar', 'Mulund', 'Thane', 'Majiwada',
-  'Ghodbunder Road', 'Hiranandani Estate', 'Navi Mumbai', 'Vashi', 'Nerul', 'Belapur',
-  'Kharghar', 'Palm Beach Road', 'Seawoods'
-]);
+// Single-source-of-truth Mumbai micro-market lookup
+const MUMBAI_LOCATIONS = new Set(ALL_MUMBAI_LOCATIONS.map(m => m.toLowerCase()));
 
 function getCityForLocation(loc) {
   if (!loc) return 'Pune & Mumbai';
-  const isMumbai = Array.from(MUMBAI_LOCATIONS).some(m => m.toLowerCase() === loc.toLowerCase());
-  return isMumbai ? 'Mumbai' : 'Pune';
+  return MUMBAI_LOCATIONS.has(loc.toLowerCase()) ? 'Mumbai' : 'Pune';
+}
+
+function formatLocationLabel(loc, city) {
+  if (!loc || loc.toLowerCase() === city.toLowerCase()) {
+    return `${city}, Maharashtra`;
+  }
+  return `${loc}, ${city}`;
 }
 
 // Popular locations for cross-linking
@@ -203,6 +201,17 @@ function formatRouteDetails(route) {
 function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
   const { h1, subject, loc, type } = details;
   const city = details.city || getCityForLocation(loc);
+  const locDisplay = formatLocationLabel(loc, city);
+  const locSlug = loc.toLowerCase().replace(/\s+/g, '-');
+  const isMumbai = city === 'Mumbai';
+  const neighborhoodUsp = PUNE_NEIGHBORHOOD_USPS[loc] || (
+    isMumbai
+      ? `Coastal high-rise engineering, space-saving luxury modulars, and moisture-resistant turnkey interiors tailored for ${loc}, Mumbai.`
+      : `Vastu-compliant architectural layouts, German CNC factory joinery, and 45-day turnkey execution tailored for ${loc}, Pune.`
+  );
+  const climateSpec = isMumbai
+    ? `Engineered specifically for Mumbai's coastal humidity and monsoon micro-climate: IS 710 BWP boiling-water-proof marine plywood, SS304 anti-corrosion Blum/Hettich hardware, anti-fungal PU finishes, and acoustic double-glazed balcony transitions.`
+    : `Engineered for Pune's Deccan climate and modern high-rise developments: zero-warping calibrated HDHMR & BWP marine ply, thermal-resistant quartz countertops, smart home lighting automation, and dust-sealed German edge-banding.`;
 
   // Dynamic image selection and alt tag hardening based on typology/subject
   let heroImg = 'https://ksdesignstudio.in/assets/images/hero_foyer.webp';
@@ -225,7 +234,7 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
     imgType = 'Turnkey Residential Interior Design';
   }
 
-  const hardenedAlt = `KS Design Studio | ${imgType} in ${loc}, ${city} — 45-Day Handover & 10-Year Warranty`;
+  const hardenedAlt = `KS Design Studio | ${imgType} in ${locDisplay} — 45-Day Handover & 10-Year Warranty`;
 
   // Generate localized FAQs
   const faqs = [
@@ -258,11 +267,13 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
     </details>
   `).join('');
 
-  // Cross links HTML
+  // Cross links HTML (hyper-local services + cost guide + nearby Pune/Mumbai corridors)
   const otherLocations = POPULAR_LOCATIONS.filter(l => l.toLowerCase() !== loc.toLowerCase()).slice(0, 10);
   const crossLinksHtml = [
+    `<a href="/cost-guide/${locSlug}" style="color: #1a1a1a; text-decoration: none; padding: 0.35rem 0.75rem; background: #fef3c7; border: 1px solid #D4AF37; border-radius: 4px; display: inline-block; font-weight: 700;">2026 Cost Guide: ${loc}</a>`,
+    ...POPULAR_SERVICES.slice(0, 5).map(s => `<a href="/service/${locSlug}/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name} in ${loc}</a>`),
     ...otherLocations.map(l => `<a href="/interiors-in/${l.toLowerCase().replace(/\s+/g, '-')}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">Interiors in ${l}</a>`),
-    ...POPULAR_SERVICES.slice(0, 5).map(s => `<a href="/services/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name}</a>`)
+    ...POPULAR_SERVICES.slice(0, 4).map(s => `<a href="/services/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name}</a>`)
   ].join(' ');
 
   const whatsappMessage = encodeURIComponent(
@@ -336,10 +347,26 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
         </section>
 
         <section style="margin-bottom: 3rem;">
-          <h2 style="font-size: 1.5rem; font-weight: 800; color: #1a1a1a; margin-bottom: 1rem;">Architectural Intelligence &amp; Spatial Philosophy in ${loc}</h2>
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: #1a1a1a; margin-bottom: 1rem;">Architectural Intelligence &amp; Spatial Philosophy in ${locDisplay}</h2>
+          <p style="font-size: 0.9375rem; color: #1e293b; font-weight: 600; background: #fffbeb; border-left: 3px solid #D4AF37; padding: 0.75rem 1rem; border-radius: 4px; margin-bottom: 1rem;">
+            <strong>${loc} Design Focus:</strong> ${neighborhoodUsp}
+          </p>
           <div style="font-size: 1rem; color: #333; line-height: 1.8;">
             ${dynamicCopy}
           </div>
+          <p style="font-size: 0.9375rem; color: #475569; margin-top: 1rem; line-height: 1.7;">
+            <strong>Material &amp; Climate Engineering (${city}):</strong> ${climateSpec}
+          </p>
+        </section>
+
+        <section style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: #1a1a1a; margin-bottom: 1rem;">KS Design Studio 4-Phase Turnkey Execution in ${loc}</h2>
+          <ol style="padding-left: 1.25rem; font-size: 0.9375rem; color: #333; line-height: 1.8;">
+            <li><strong>Phase 1 — 3D VR Design &amp; Fixed BOQ (Days 1–10):</strong> Laser site audit in ${loc}, Vastu-compliant spatial planning, photorealistic 3D renders, and zero-escalation itemized BOQ.</li>
+            <li><strong>Phase 2 — German CNC Factory Fabrication (Days 11–25):</strong> Precision modular kitchen, wardrobe, and vanity manufacturing at our centralized Pune facility using IS 710 BWP marine ply and Blum/Hettich hardware.</li>
+            <li><strong>Phase 3 — Civil, MEP &amp; On-Site Assembly (Days 26–40):</strong> Dust-free site installation, false ceiling, profile lighting, Italian marble flooring, and smart home automation wiring.</li>
+            <li><strong>Phase 4 — Deep Audit &amp; 45-Day Handover (Days 41–45):</strong> 108-point quality inspection led by Principal Architect Komal Sharma, followed by key handover with a 10-year structural warranty.</li>
+          </ol>
         </section>
 
         <section style="margin-bottom: 3rem;">
