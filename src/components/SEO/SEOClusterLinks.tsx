@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ALL_BUILDERS, SEO_LOCATIONS, SEO_SERVICES } from '../../registry/seo_registry';
+import { ALL_BUILDERS, SEO_LOCATIONS, getNearbyMicroLocations } from '../../registry/seo_registry';
 import { ChevronRight } from 'lucide-react';
 
 interface SEOClusterLinksProps {
@@ -21,24 +21,21 @@ const shuffle = (array: string[]) => {
 }
 
 const SEOClusterLinks: React.FC<SEOClusterLinksProps> = ({ currentLocation, currentBuilder, currentService }) => {
-  // Determine if location belongs to a specific region to keep links tightly clustered
-  let regionalLocations = [...SEO_LOCATIONS.west, ...SEO_LOCATIONS.east, ...SEO_LOCATIONS.central];
-  if (currentLocation) {
-     if (SEO_LOCATIONS.west.includes(currentLocation)) regionalLocations = SEO_LOCATIONS.west;
-     else if (SEO_LOCATIONS.east.includes(currentLocation)) regionalLocations = SEO_LOCATIONS.east;
-     else if (SEO_LOCATIONS.central.includes(currentLocation)) regionalLocations = SEO_LOCATIONS.central;
-  }
-  
-  const nearbyLocations = shuffle([...regionalLocations]).filter(l => l !== currentLocation).slice(0, 6);
+  // True geographic micro-to-micro proximity clustering
+  const nearbyLocations = currentLocation
+    ? getNearbyMicroLocations(currentLocation, 6)
+    : [...SEO_LOCATIONS.west.slice(0, 3), ...SEO_LOCATIONS.central.slice(0, 3)];
   const relatedBuilders = shuffle([...ALL_BUILDERS]).filter(b => b !== currentBuilder).slice(0, 4);
-  const coreServices = shuffle([
+  const coreServices = [
     'Modular Kitchen Designers',
     'Turnkey Interiors',
     'Luxury Interior Designers',
     '2 BHK Interior Designers',
     '3 BHK Interior Designers',
-    'Villa Interior Designers'
-  ]).filter(s => s !== currentService).slice(0, 4);
+    'Villa Interior Designers',
+    'Home Renovation',
+    'Office Interior Designers'
+  ].filter(s => s !== currentService).slice(0, 6);
 
   return (
     <div className="pt-16 pb-8 border-t border-zinc-100 mt-20" role="navigation" aria-label="Related SEO Clusters">

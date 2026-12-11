@@ -116,6 +116,22 @@ export const GEO_COORDINATES: Record<string, { lat: number, lng: number }> = {
   "Lohegaon": { lat: 18.5954, lng: 73.9248 },
   "Sinhagad Road": { lat: 18.4812, lng: 73.8315 },
   "Warje": { lat: 18.4795, lng: 73.7925 },
+  "SB Road": { lat: 18.5290, lng: 73.8295 },
+  "University Road": { lat: 18.5450, lng: 73.8250 },
+  "Law College Road": { lat: 18.5150, lng: 73.8290 },
+  "FC Road": { lat: 18.5225, lng: 73.8415 },
+  "JM Road": { lat: 18.5230, lng: 73.8475 },
+  "Kalewadi": { lat: 18.6175, lng: 73.7880 },
+  "Thergaon": { lat: 18.6095, lng: 73.7715 },
+  "Pradhikaran": { lat: 18.6535, lng: 73.7685 },
+  "Spine Road": { lat: 18.6550, lng: 73.8150 },
+  "Chikhali": { lat: 18.6850, lng: 73.8050 },
+  "Charholi": { lat: 18.6450, lng: 73.9050 },
+  "Dighi": { lat: 18.6210, lng: 73.8760 },
+  "Talawade": { lat: 18.6980, lng: 73.7850 },
+  "Sangvi": { lat: 18.5820, lng: 73.8140 },
+  "Dapodi": { lat: 18.5875, lng: 73.8330 },
+  "Kasarwadi": { lat: 18.6090, lng: 73.8220 },
   "Shivajinagar": { lat: 18.5314, lng: 73.8446 },
   "Erandwane": { lat: 18.5089, lng: 73.8340 },
 
@@ -349,3 +365,34 @@ export const POSSESSION_KEYWORDS = [
   "move in ready interiors",
   "possession interior package"
 ];
+
+/**
+ * Computes true geographic micro-to-micro neighbors within the same metro (Pune or Mumbai)
+ * using coordinates in GEO_COORDINATES.
+ */
+export function getNearbyMicroLocations(location: string, count: number = 8): string[] {
+  const normalized = (location || 'Pune').trim();
+  const isMumbai = ALL_MUMBAI_LOCATIONS.some(m => m.toLowerCase() === normalized.toLowerCase());
+  const pool = isMumbai ? ALL_MUMBAI_LOCATIONS : ALL_PUNE_LOCATIONS;
+
+  const matchedKey = Object.keys(GEO_COORDINATES).find(
+    k => k.toLowerCase() === normalized.toLowerCase()
+  );
+  const origin = matchedKey
+    ? GEO_COORDINATES[matchedKey]
+    : (isMumbai ? GEO_COORDINATES['Mumbai'] : GEO_COORDINATES['Wakad']);
+
+  const uniquePool = Array.from(new Set(pool)).filter(
+    loc => loc.toLowerCase() !== normalized.toLowerCase()
+  );
+
+  uniquePool.sort((a, b) => {
+    const coordA = GEO_COORDINATES[a] || { lat: 99, lng: 99 };
+    const coordB = GEO_COORDINATES[b] || { lat: 99, lng: 99 };
+    const distA = Math.hypot(coordA.lat - origin.lat, coordA.lng - origin.lng);
+    const distB = Math.hypot(coordB.lat - origin.lat, coordB.lng - origin.lng);
+    return distA - distB;
+  });
+
+  return uniquePool.slice(0, count);
+}

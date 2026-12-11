@@ -103,7 +103,10 @@ const SEOMeta: React.FC = () => {
     };
 
     setMetaTag('description', description);
-    setMetaTag('keywords', 'interior design nearby me, interior designers in pune, interior designers in mumbai, best interior designer wakad pune, interior designers in bandra, interior designers in worli, interior designers in baner, interior designers in kharadi, interior designers in juhu, interior designers in thane, luxury home interior designers pune mumbai, 2 BHK interior design pune, 3 BHK interior design mumbai, turnkey interior designers');
+    const activeLoc = path.startsWith('/interiors-in/') || path.startsWith('/cost-guide/') || path.startsWith('/service/')
+      ? (path.split('/')[2]?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'Pune & Mumbai')
+      : 'Pune & Mumbai';
+    setMetaTag('keywords', `interior designers in ${activeLoc}, best interior designer ${activeLoc}, luxury interior design ${activeLoc}, turnkey interiors ${activeLoc}, modular kitchen ${activeLoc}, 2 BHK interior design ${activeLoc}, 3 BHK interior design ${activeLoc}, home renovation ${activeLoc}, office interior designer ${activeLoc}, interior design cost ${activeLoc}, interior design nearby me, interior designers in pune, interior designers in mumbai, ks design studio`);
     
     // Google Site Name & App Identification
     setMetaTag('og:site_name', 'KS Design Studio', true);

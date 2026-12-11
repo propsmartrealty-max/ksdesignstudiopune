@@ -223,17 +223,26 @@ const LocationLanding: React.FC = () => {
           </script>
         </div>
 
-        {/* Long-Tail Dominance Section */}
+        {/* Long-Tail Dominance Section — Canonical Micro-Location Service Silos */}
         <div className="pt-20 border-t border-charcoal/5">
           <span className="text-annotation block mb-12">Programmatic SEO Clusters // {formattedLocation}</span>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-8">
-             {SEO_PROPERTY_TYPES.slice(0, 8).map((type, i) => {
-               const searchStr = type.replace('Pune', formattedLocation);
-               const linkPath = `/services/${searchStr.toLowerCase().replace(/\s+/g, '-')}`;
+             {[
+               { label: `2 BHK Interior Designers in ${formattedLocation}`, slug: '2-bhk-interior-designers' },
+               { label: `3 BHK Interior Designers in ${formattedLocation}`, slug: '3-bhk-interior-designers' },
+               { label: `Modular Kitchen Designers in ${formattedLocation}`, slug: 'modular-kitchen-designers' },
+               { label: `Turnkey Interiors in ${formattedLocation}`, slug: 'turnkey-interiors' },
+               { label: `Luxury Interior Designers in ${formattedLocation}`, slug: 'luxury-interior-designers' },
+               { label: `Villa Interior Designers in ${formattedLocation}`, slug: 'villa-interior-designers' },
+               { label: `Home Renovation in ${formattedLocation}`, slug: 'home-renovation' },
+               { label: `Office Interior Designers in ${formattedLocation}`, slug: 'office-interior-designers' }
+             ].map((item, i) => {
+               const locSlug = formattedLocation.toLowerCase().replace(/\s+/g, '-');
+               const linkPath = `/service/${locSlug}/${item.slug}`;
                return (
                  <Link key={i} to={linkPath} className="group cursor-pointer">
                    <p className="text-[11px] font-bold text-charcoal/40 uppercase tracking-widest group-hover:text-brass transition-colors truncate">
-                     {searchStr}
+                     {item.label}
                    </p>
                    <div className="h-[1px] w-0 bg-brass transition-all duration-500 group-hover:w-full mt-2" />
                  </Link>

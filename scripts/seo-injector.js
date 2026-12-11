@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { generateDynamicCopy, generateDynamicMeta, generateProjectCopy } from '../src/utils/copyEngine.ts';
-import { GEO_COORDINATES, ALL_MUMBAI_LOCATIONS, PUNE_NEIGHBORHOOD_USPS } from '../src/registry/seo_registry.ts';
+import { GEO_COORDINATES, ALL_MUMBAI_LOCATIONS, PUNE_NEIGHBORHOOD_USPS, getNearbyMicroLocations } from '../src/registry/seo_registry.ts';
 
 const publicDir = path.join(process.cwd(), 'dist');
 const routesPath = path.join(publicDir, 'routes.json');
@@ -44,14 +44,20 @@ const POPULAR_LOCATIONS = [
   'Bandra', 'Worli', 'Juhu', 'Powai', 'Lower Parel', 'Thane', 'Navi Mumbai'
 ];
 
-// Popular services for cross-linking
+// Core all-intent services for hyper-local micro-location cross-linking
 const POPULAR_SERVICES = [
   { name: 'Modular Kitchen Designers', slug: 'modular-kitchen-designers' },
   { name: 'Turnkey Interiors', slug: 'turnkey-interiors' },
   { name: '2 BHK Interior Designers', slug: '2-bhk-interior-designers' },
   { name: '3 BHK Interior Designers', slug: '3-bhk-interior-designers' },
+  { name: '4 BHK Interior Designers', slug: '4-bhk-interior-designers' },
   { name: 'Luxury Interior Designers', slug: 'luxury-interior-designers' },
-  { name: 'Villa Interior Designers', slug: 'villa-interior-designers' }
+  { name: 'Villa Interior Designers', slug: 'villa-interior-designers' },
+  { name: 'Office Interior Designers', slug: 'office-interior-designers' },
+  { name: 'Home Renovation', slug: 'home-renovation' },
+  { name: 'Custom Wardrobe Design', slug: 'custom-wardrobe-design' },
+  { name: 'Vastu Compliant Interior Design', slug: 'vastu-compliant-interior-design' },
+  { name: 'Interior Design Cost Calculator', slug: 'interior-design-cost-calculator' }
 ];
 
 // Helper to calibrate titles strictly under 60 characters for pristine SERP display
@@ -267,13 +273,13 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
     </details>
   `).join('');
 
-  // Cross links HTML (hyper-local services + cost guide + nearby Pune/Mumbai corridors)
-  const otherLocations = POPULAR_LOCATIONS.filter(l => l.toLowerCase() !== loc.toLowerCase()).slice(0, 10);
+  // True geographic micro-to-micro cross links + all-intent interior services
+  const nearbyLocations = getNearbyMicroLocations(loc, 10);
   const crossLinksHtml = [
     `<a href="/cost-guide/${locSlug}" style="color: #1a1a1a; text-decoration: none; padding: 0.35rem 0.75rem; background: #fef3c7; border: 1px solid #D4AF37; border-radius: 4px; display: inline-block; font-weight: 700;">2026 Cost Guide: ${loc}</a>`,
-    ...POPULAR_SERVICES.slice(0, 5).map(s => `<a href="/service/${locSlug}/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name} in ${loc}</a>`),
-    ...otherLocations.map(l => `<a href="/interiors-in/${l.toLowerCase().replace(/\s+/g, '-')}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">Interiors in ${l}</a>`),
-    ...POPULAR_SERVICES.slice(0, 4).map(s => `<a href="/services/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name}</a>`)
+    ...POPULAR_SERVICES.map(s => `<a href="/service/${locSlug}/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name} in ${loc}</a>`),
+    ...nearbyLocations.map(l => `<a href="/interiors-in/${l.toLowerCase().replace(/\s+/g, '-')}" style="color: #1a1a1a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; display: inline-block; font-weight: 600;">Interior Designers in ${l}</a>`),
+    ...POPULAR_SERVICES.slice(0, 6).map(s => `<a href="/services/${s.slug}" style="color: #4a4a4a; text-decoration: none; padding: 0.35rem 0.75rem; background: #f5f5f5; border-radius: 4px; display: inline-block;">${s.name}</a>`)
   ].join(' ');
 
   const whatsappMessage = encodeURIComponent(
@@ -472,6 +478,49 @@ routes.forEach(route => {
     `<meta name="description" content="${desc}" />`
   );
 
+  // Micro-location all-intent interior design keywords + geo meta hardening
+  const nearbyCluster = getNearbyMicroLocations(loc, 5);
+  const microKeywords = [
+    `${subject} in ${loc}`,
+    `interior designers in ${loc}`,
+    `best interior designer ${loc} ${city}`,
+    `luxury interior design ${loc}`,
+    `turnkey interiors ${loc}`,
+    `modular kitchen ${loc}`,
+    `2 BHK interior design ${loc}`,
+    `3 BHK interior design ${loc}`,
+    `4 BHK villa interior ${loc}`,
+    `home renovation ${loc}`,
+    `office interior designer ${loc}`,
+    `interior decorators near me ${loc}`,
+    `interior design cost ${loc}`,
+    ...nearbyCluster.map(n => `interior designers in ${n}`)
+  ].join(', ');
+
+  if (newHtml.includes('<meta name="keywords"')) {
+    newHtml = newHtml.replace(
+      /<meta name="keywords" content=".*?"\s*\/>/,
+      `<meta name="keywords" content="${microKeywords}" />`
+    );
+  } else {
+    newHtml = newHtml.replace(
+      '</title>',
+      `</title>\n  <meta name="keywords" content="${microKeywords}" />`
+    );
+  }
+  newHtml = newHtml.replace(
+    /<meta name="geo\.placename" content=".*?"\s*\/>/,
+    `<meta name="geo.placename" content="${loc}, ${city}" />`
+  );
+  newHtml = newHtml.replace(
+    /<meta name="geo\.position" content=".*?"\s*\/>/,
+    `<meta name="geo.position" content="${geo.lat};${geo.lng}" />`
+  );
+  newHtml = newHtml.replace(
+    /<meta name="ICBM" content=".*?"\s*\/>/,
+    `<meta name="ICBM" content="${geo.lat}, ${geo.lng}" />`
+  );
+
   // 2. OpenGraph Meta Replacement
   newHtml = newHtml.replace(
     /<meta property="og:title" content=".*?"\s*\/>/,
@@ -533,9 +582,10 @@ routes.forEach(route => {
       "name": "Komal Sharma",
       "jobTitle": "Principal Architect"
     },
-    "areaServed": [
+    "areaServed": Array.from(new Set([
       loc,
       details.city || getCityForLocation(loc),
+      ...nearbyCluster,
       "Pune",
       "PCMC",
       "Mumbai",
@@ -548,7 +598,7 @@ routes.forEach(route => {
       "Juhu",
       "Thane",
       "Navi Mumbai"
-    ],
+    ])),
     "knowsAbout": [
       "Turnkey Interior Design",
       "Modular Kitchens",
