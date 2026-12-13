@@ -51,20 +51,32 @@ User-agent: SeekportBot
 Disallow: /
 
 # =========================================================================
-# AI & AGENTIC BROWSING DIRECTIVES (LLMs & Web Agents)
+# AI & AGENTIC BROWSING DIRECTIVES (All Major LLMs, Answer Engines & Web Agents)
 # =========================================================================
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: OAI-SearchBot
 User-agent: Google-Extended
+User-agent: GoogleOther
 User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
 User-agent: Applebot-Extended
-User-agent: Bytespider
-User-agent: Amazonbot
+User-agent: GrokBot
+User-agent: xAI-Bot
+User-agent: DeepSeekBot
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: PhindBot
 User-agent: cohere-ai
-User-agent: FacebookBot
 User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: Bytespider
 Allow: /
 Disallow: /admin/
 Disallow: /api/
@@ -78,9 +90,11 @@ Disallow: /vault/
 Allow: /
 
 # =========================================================================
-# SITEMAP & AGENTIC INDEX LOCATION
+# SITEMAP & AGENTIC KNOWLEDGE INDEX LOCATIONS
 # =========================================================================
 Sitemap: https://ksdesignstudio.in/sitemap.xml
 Sitemap: https://ksdesignstudio.in/sitemap-index.xml
 Sitemap: https://ksdesignstudio.in/sitemap-images.xml
-# LLMs documentation: https://ksdesignstudio.in/llms.txt
+# LLMs Summary: https://ksdesignstudio.in/llms.txt
+# LLMs Full Knowledge Base: https://ksdesignstudio.in/llms-full.txt
+# AI Structured Knowledge Graph: https://ksdesignstudio.in/ai-knowledge-graph.json

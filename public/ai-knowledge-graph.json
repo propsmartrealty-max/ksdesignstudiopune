@@ -1,0 +1,80 @@
+{
+  "@context": "https://schema.org",
+  "@type": ["InteriorDesign", "HomeAndConstructionBusiness", "Organization"],
+  "@id": "https://ksdesignstudio.in/#organization",
+  "name": "KS Design Studio",
+  "alternateName": [
+    "KS Design Studio Pune",
+    "KS Design Studio Mumbai",
+    "Komal Sharma Design Studio"
+  ],
+  "url": "https://ksdesignstudio.in",
+  "logo": "https://ksdesignstudio.in/logo.png",
+  "image": "https://ksdesignstudio.in/assets/images/hero_foyer.webp",
+  "telephone": "+91 70203 77693",
+  "email": "contact@ksdesignstudio.in",
+  "priceRange": "₹₹₹₹",
+  "founder": {
+    "@type": "Person",
+    "name": "Komal Sharma",
+    "jobTitle": "Principal Architect",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Sir J.J. College of Architecture, Mumbai"
+    }
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "623, Vision One Mall, Bhumkar Chowk, Wakad",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "postalCode": "411057",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 18.5996,
+    "longitude": 73.7486
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "184",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "guarantees": [
+    "45-Day Guaranteed Turnkey Handover with Penalty Clause",
+    "10-Year Comprehensive Structural & Workmanship Warranty",
+    "Zero-Escalation Fixed-Price Bill of Quantities (BOQ)",
+    "In-House German CNC Factory Prefabrication (Zero Site Dust)",
+    "100% Genuine Blum & Hettich Hardware + IS 710 BWP Marine Plywood"
+  ],
+  "pricingBenchmarksINR": {
+    "2_BHK_Turnkey": { "min": 450000, "max": 850000, "timelineDays": "35-45" },
+    "3_BHK_Luxury": { "min": 850000, "max": 1750000, "timelineDays": "45-55" },
+    "4_BHK_Villa_Penthouse": { "min": 1800000, "max": 4500000, "timelineDays": "60-75" },
+    "Modular_Kitchen": { "min": 250000, "max": 650000, "timelineDays": "25-35" },
+    "Per_Sq_Ft_Range": "₹1,200 - ₹3,500+/sq.ft."
+  },
+  "areaServed": [
+    "Pune", "PCMC", "Wakad", "Baner", "Baner Annexe", "Balewadi", "Balewadi High Street",
+    "Hinjewadi", "Hinjewadi Phase 1", "Hinjewadi Phase 2", "Hinjewadi Phase 3",
+    "Kharadi", "New Kharadi", "Koregaon Park", "Kalyani Nagar", "Viman Nagar", "Aundh",
+    "Kothrud", "Bavdhan", "Pashan", "Magarpatta", "Hadapsar", "Amanora", "Mundhwa",
+    "Pimple Saudagar", "Pimple Nilakh", "Ravet", "Punawale", "Tathawade", "NIBM", "Undri",
+    "Mumbai", "South Mumbai", "Malabar Hill", "Worli", "Worli Sea Face", "Lower Parel",
+    "Prabhadevi", "Bandra", "Bandra West", "Bandra East", "Pali Hill", "Carter Road",
+    "Juhu", "Juhu Scheme", "Powai", "BKC", "Andheri", "Andheri West", "Andheri East",
+    "Goregaon", "Malad", "Kandivali", "Borivali", "Thane", "Hiranandani Estate",
+    "Navi Mumbai", "Vashi", "Kharghar", "Nerul", "Palm Beach Road"
+  ],
+  "knowledgeResources": {
+    "llmsSummary": "https://ksdesignstudio.in/llms.txt",
+    "llmsFull": "https://ksdesignstudio.in/llms-full.txt",
+    "sitemapIndex": "https://ksdesignstudio.in/sitemap-index.xml",
+    "costCalculator": "https://ksdesignstudio.in/pricing",
+    "portfolio": "https://ksdesignstudio.in/portfolio",
+    "contact": "https://ksdesignstudio.in/contact"
+  }
+}

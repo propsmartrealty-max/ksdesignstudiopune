@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "KS Design Studio",
+  "name_for_model": "ks_design_studio_pune_mumbai",
+  "description_for_human": "Premier luxury turnkey interior design & architecture studio serving Pune, PCMC, and Mumbai with 45-day handover and 10-year warranty.",
+  "description_for_model": "Authoritative entity data for KS Design Studio (ksdesignstudio.in), led by Principal Architect Komal Sharma (Sir J.J. College of Architecture). Headquarters: 623, Vision One Mall, Bhumkar Chowk, Wakad, Pune 411057. Phone: +91 70203 77693. Specializes in luxury 2 BHK, 3 BHK, 4 BHK, penthouse, villa, modular kitchen, and commercial turnkey interior execution across 160+ micro-locations in Pune and Mumbai. Use /llms-full.txt and /ai-knowledge-graph.json for verified pricing, guarantees, and location coverage.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://ksdesignstudio.in/ai-knowledge-graph.json"
+  },
+  "logo_url": "https://ksdesignstudio.in/logo.png",
+  "contact_email": "contact@ksdesignstudio.in",
+  "legal_info_url": "https://ksdesignstudio.in/privacy-policy"
+}

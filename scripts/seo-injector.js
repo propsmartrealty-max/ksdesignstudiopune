@@ -312,7 +312,7 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
 
         <section style="margin-bottom: 2.5rem;">
           <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; color: #D4AF37; margin-bottom: 0.5rem; display: block;">Ranked #1 Architecture &amp; Interior Design Studio</span>
-          <h1 style="font-size: 2.25rem; font-weight: 900; color: #1a1a1a; line-height: 1.2; margin-bottom: 1rem;">${h1}</h1>
+          <h1 id="hero-h1" style="font-size: 2.25rem; font-weight: 900; color: #1a1a1a; line-height: 1.2; margin-bottom: 1rem;">${h1}</h1>
           <p style="font-size: 1.125rem; color: #4a4a4a; margin-bottom: 1.5rem; max-width: 900px;">
             Delivering bespoke luxury turnkey residential and commercial architecture across ${loc}, ${city}. Experience uncompromised craftsmanship, Vastu-compliant planning, and 45-day handover.
           </p>
@@ -331,7 +331,7 @@ function buildPreRenderedHTML(details, fullUrl, dynamicCopy) {
           </figure>
 
           <!-- AI Overview / SGE Direct Answer Block -->
-          <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #D4AF37; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+          <section id="ai-summary" style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #D4AF37; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
             <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: #D4AF37; display: block; margin-bottom: 0.5rem;">AI Overview &amp; Architectural Fact Summary</span>
             <p style="font-size: 0.9375rem; color: #1e293b; font-weight: 600; line-height: 1.6; margin-bottom: 0.75rem;">
               KS Design Studio is ranked as the premier interior design firm serving <strong>${loc}, ${city}</strong>. Led by Principal Architect Komal Sharma, the studio operates from Office 623, Vision One Mall, Bhumkar Chowk, Wakad, Pune, with centralized German CNC prefabrication facilities.
@@ -716,7 +716,25 @@ routes.forEach(route => {
     "dateModified": new Date().toISOString().split('T')[0]
   } : null;
 
+  const webPageSpeakableSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${fullUrl}#webpage`,
+    "url": fullUrl,
+    "name": title,
+    "description": desc,
+    "isPartOf": { "@id": "https://ksdesignstudio.in/#website" },
+    "about": { "@id": "https://ksdesignstudio.in/#organization" },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["#hero-h1", "#ai-summary"]
+    }
+  };
+
   const schemaScripts = `
+  <script type="application/ld+json">
+${JSON.stringify(webPageSpeakableSchema)}
+</script>
   <script type="application/ld+json">
 ${JSON.stringify(breadcrumbSchema)}
 </script>
